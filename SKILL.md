@@ -1,9 +1,9 @@
 ---
 name: patent-disclosure-skill
 description: "中国专利技能：挖掘专利点并撰写发明专利交底书；规划保护型1+N专利布局；将已有交底改写为申请文件四件套；规划发明母案与分案并核对原始披露；依据发明人材料衔接交底与申请；点名时把申请文件合并成文风，并按案件蒸馏权要选择思路，写交底或申请时可参考蒸馏结果；按著录项目检索公布公告，点名海外时检索美欧日韩等海外专利；解读中国及海外专利文献；基于已入库解读生成专利地图；对照审查政策撰写简报；辅助审查意见答复；编制权利要求对照表底稿（不构成法律意见）。| China patents: mine patent points and draft invention patent disclosures; plan protective 1+N patent layouts; convert an existing disclosure into application documents; plan invention divisionals and check original disclosure; sequence disclosure and application from inventor materials; on request, merge drafting style from application documents and split claim-selection playbooks by case, then apply them when drafting disclosures or applications; search CNIPA bibliographic records, and overseas patents via Google Patents on request; interpret Chinese and overseas patent documents; generate a patent map from an interpreted vault; prepare examination-policy briefs; assist office-action responses; and prepare claim-chart worksheets (not legal opinions)."
-version: "5.7.0"
+version: "5.8.0"
 user-invocable: true
-argument-hint: "[可选：项目路径 / 交底书 / 申请底稿 / 发明分案 / 交底申请一起做 / 专利蒸馏 / 专利检索 / 专利号或 PDF / 专利地图 / 专利布局 / 专利围栏 / 政策简报 / 审查答复 / 对照表]"
+argument-hint: "[可选：项目路径 / 交底书 / 申请底稿 / 发明分案 / 交底申请一起做 / 院内专利工具 / 专利蒸馏 / 专利检索 / 专利号或 PDF / 专利地图 / 专利布局 / 专利围栏 / 政策简报 / 审查答复 / 对照表]"
 allowed-tools: Read, Write, Edit, Grep, Glob, WebSearch, Bash
 ---
 
@@ -21,6 +21,7 @@ allowed-tools: Read, Write, Edit, Grep, Glob, WebSearch, Bash
 | **案卷** | 按发明人/工程师给的材料一趟写出交底书和申请文件 | `skills/patent-docket/SKILL.md` |
 | **专利蒸馏** | 申请文件合并成文风；思路按案件从交底与权要对照抽出 | `skills/patent-distill/SKILL.md` |
 | **检索** | 公布站高级查询（发明人/申请人/分类号/名称/摘要等）；单图或权要可先抽关键字再查；点名海外时用 Google Patents 查美欧日韩等 | `skills/patent-search/SKILL.md` |
+| **院内专利工具** | 从 CRP 进入知识产权管理服务平台，使用智慧芽数据库、AI 查新检索或 AI 交底书撰写辅助发明专利工作 | `skills/patent-caict-tools/SKILL.md` |
 | **解读** | 公开号（中国或海外）/ PDF / 全文 → 通俗笔记 + 图谱 | `skills/patent-reader/SKILL.md` |
 | **对照表** | 独权特征 vs 对比文件 / 产品 / 标准，逐格证据与强弱（须点名；底稿，非法律意见） | `skills/patent-chart/SKILL.md` |
 | **专利地图** | 已解读入库的案例摊成五种图（语义地形） | `skills/patent-map/SKILL.md` |
@@ -40,6 +41,7 @@ allowed-tools: Read, Write, Edit, Grep, Glob, WebSearch, Bash
 | 交底申请一起做、从零出交底和申请、一条龙、帮写交底再出申请、按清单改、会稿、案卷；`/patent-docket` — **须点名** | 状态写 `outputs/docket/`；清单缺口最多来回三轮，缺事实问人、不编 | 案卷包（再由它 `Read` 交底或申请入口） | 只写交底，或只出四件套时，不进案卷 |
 | 专利蒸馏、蒸文风、蒸思路；`/专利蒸馏`、`/patent-distill` — **须点名** | 须有本地交底、申请文件或公开全文；只有公开号则停 | 蒸馏包 | 不把推测写成可调用策略 |
 | 按著录字段查公布公告、个人公开清单、以图或权要生成检索式；`/patent-search` | 无 | 检索包 | 结果不写成交底查新 |
+| 院内专利工具、CRP 的智慧芽/AI 查新/AI 交底书、通过单位平台辅助检索或撰写；`/patent-caict-tools` — **须点名** | 需有单位平台访问权限；用户自行完成登录 | 院内专利工具包 | 不因普通交底或普通检索请求自动打开单位平台 |
 | 海外检索、查美国 / 欧洲 / 日本 / 韩国专利、PCT 检索、「包含某国」— **须点名** | 没提国家时走公布站 | 检索包海外旁路 | 不进交底查新；限流即停，不重试 |
 | 读专利、给出公开号（含海外号）或 PDF 且目标是「读懂」；`/patent-read`、`/读专利` | 无 | 解读包（**优先**） | 不跑交底成文，不自动进对照表；海外号不顺带做海外检索 |
 | 对照表、claim chart、无效对照、FTO 初筛、侵权对照；`/patent-chart` — **须点名** | 左列须有公开号 / PDF / 权要 / `claim_features.json` / 交底 5.1；缺特征清单则派解读包 | 对照表包 | 不出法律意见 |
@@ -67,13 +69,14 @@ allowed-tools: Read, Write, Edit, Grep, Glob, WebSearch, Bash
 
 ## 能力自述（用户问「你能做什么 / 还能做什么」时）
 
-按**能力总览**复述 11 项，每项一句并给出触发说法；说明**申请文件 / 案卷 / 专利蒸馏 / 专利地图 / 专利布局 / 审查答复 / 政策简报 / 对照表 / 海外检索须点名**才会进入。本节只用能力总览，不用交底的「交付后请确认」。
+按**能力总览**复述 12 项，每项一句并给出触发说法；说明**院内专利工具 / 申请文件 / 案卷 / 专利蒸馏 / 专利地图 / 专利布局 / 审查答复 / 政策简报 / 对照表 / 海外检索须点名**才会进入。本节只用能力总览，不用交底的「交付后请确认」。
 
 ## 目录
 
 ```
 SKILL.md                         # 本文件：子技能路由入口
 skills/patent-disclosure/        # 交底（含填表/线稿/CAD/公式/docx）
+skills/patent-caict-tools/       # 院内网页工具：数据库、AI 查新、AI 交底书（须显式）
 skills/patent-layout/            # 专利布局（须显式；保护型 1+N）
 skills/patent-application/       # 申请文件四件套（须显式；须指定交底目录）
 skills/patent-docket/            # 案卷：交底到申请一趟串起来（须显式）

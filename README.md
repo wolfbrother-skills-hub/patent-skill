@@ -269,6 +269,13 @@ Discuss this slot · <a href="mailto:handsomestWei@hotmail.com">handsomestWei@ho
 <td nowrap width="1%"><a href="skills/patent-search/README.md">详情</a></td>
 </tr>
 <tr>
+<td nowrap width="1%"><a href="skills/patent-caict-tools/SKILL.md">patent-caict-tools</a></td>
+<td nowrap width="1%">院内专利工具</td>
+<td>经 CRP 进入知识产权管理服务平台，按需使用智慧芽专利数据库、AI 查新检索和 AI 交底书撰写辅助发明专利工作；登录由用户在可见浏览器完成</td>
+<td>「院内专利工具」· 「CRP 智慧芽」</td>
+<td nowrap width="1%"><a href="skills/patent-caict-tools/SKILL.md">详情</a></td>
+</tr>
+<tr>
 <td nowrap width="1%"><a href="skills/patent-exam-policy/README.md">patent-exam-policy</a></td>
 <td nowrap width="1%">政策简报</td>
 <td>对照国知局官网近期政策消息出人话简报，分析技能里哪些交底技巧、申请书式可能过时，审查口径一变就能跟上</td>
@@ -303,7 +310,7 @@ Discuss this slot · <a href="mailto:handsomestWei@hotmail.com">handsomestWei@ho
 
 ## 参考文档
 
-- [技能入口与 Agent 流程](SKILL.md)（交底 / 专利布局 / 申请文件 / 案卷会稿 / 著录检索 / 解读 / 政策简报 / 审查答复）
+- [技能入口与 Agent 流程](SKILL.md)（交底 / 专利布局 / 申请文件 / 案卷会稿 / 院内专利工具 / 著录检索 / 解读 / 政策简报 / 审查答复）
 - [详细安装说明](INSTALL.md)
 - [Obsidian 安装与可选社区插件（Windows）](skills/patent-reader/docs/obsidian-setup-guide.md)
 
