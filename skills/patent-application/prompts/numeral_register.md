@@ -1,6 +1,5 @@
 # 申请文件 · 件号 / 模块标记核对
 
-实用新型：`id` 与 `structure_schema.parts` 同一套。  
 发明系统框图与系统权要均不使用（10）（20）件号：`parts` 可空，只登记 `figures`（图 1 框图、图 2 流程）。  
 发明流程图步骤一…不要登记成 parts。
 
@@ -11,7 +10,7 @@ python skills/patent-application/tools/check_numeral_register.py \
   --spec <产出>/说明书.md
 ```
 
-实用新型再加 `--schema` 与 `--figure-plan`。发明无结构 schema 则不要传 `--schema`。点名场景图登记在 `figures`，`kind: source_image`，`disclosure_only: false`。
+发明案使用结构 schema 时可加 `--schema` 与 `--figure-plan`；无结构 schema 则不要传。点名场景图登记在 `figures`，`kind: source_image`，`disclosure_only: false`。
 
 交付前再跑：
 

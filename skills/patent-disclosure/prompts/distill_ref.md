@@ -7,7 +7,7 @@
 ## 读取（Step 5.5 之后、Step 7 之前）
 
 ```bash
-python skills/patent-disclosure/tools/distill_ref.py --ref <档案目录或档案id> --type <invention|utility_model|design> --stage disclosure
+python skills/patent-disclosure/tools/distill_ref.py --ref <档案目录或档案id> --type invention --stage disclosure
 ```
 
 | 输出 | 读什么 |

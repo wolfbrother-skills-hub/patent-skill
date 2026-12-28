@@ -34,7 +34,6 @@
 - 新写核心时默认写：「核心与本轮外围同日提交。核心正文不写外围细节，避免成为外围的抵触申请；下轮外围宜在核心公布前提交。」
   原因：自己先申请、后公布的核心，会构成后申请外围的抵触申请（只影响新颖性）；核心公布后又成为外围的现有技术。所以外围宜同日或在核心公布前提交，核心正文不要把外围细节写全。
 - 既有核心：「核心已申请或已授权：外围宜在核心公布前提交，避免核心成为外围的现有技术。」
-- 结构类核心可加一句「可评估同日申请发明 + 实用新型」，但不自动安排。
 - 这只是提示，具体由代理人定。页面会照此标注。
 
 ### 写给人看的字段
@@ -95,7 +94,7 @@ nodes:
   - id: P1
     role: satellite
     n_class: alternative
-    patent_type: utility_model
+    patent_type: invention
     title: 螺纹锁紧式滤芯座
     necessary_features: 接口设内螺纹与到位限位台，旋紧到位后密封圈被轴向压紧。
     distinct_from_core: 核心用卡扣快拆；本件用螺纹旋紧，并带到位限位台。
@@ -119,7 +118,7 @@ nodes:
   - id: P3
     role: satellite
     n_class: scenario
-    patent_type: utility_model
+    patent_type: invention
     title: 多接口滤芯转接座
     necessary_features: 转接座一端对接座体卡扣，另一端设不同规格的滤芯接口。
     distinct_from_core: 应用形态，不改核心的定位与密封结构。

@@ -49,7 +49,7 @@ class TestStructureLineartGate(unittest.TestCase):
             }
             brief = {
                 "enabled": True,
-                "patent_type": "utility_model",
+                "patent_type": "invention",
                 "structure_summary": "集成式电驱桥壳体",
                 "callout_mode": "overlay",
                 "parts_legend": [{"id": "1", "name": "基板"}],
@@ -62,6 +62,9 @@ class TestStructureLineartGate(unittest.TestCase):
                 ],
             }
             self.assertEqual(validate_brief(brief, case, structure=structure), [])
+            for patent_type in ("utility_model", "design"):
+                rejected = dict(brief, patent_type=patent_type)
+                self.assertTrue(any("patent_type 须为 invention" in e for e in validate_brief(rejected, case, structure=structure)))
             jobs = build_jobs(brief, case)
             self.assertEqual(len(jobs), 1)
             self.assertFalse(jobs[0]["forbid_text_only"])
@@ -82,7 +85,7 @@ class TestStructureLineartGate(unittest.TestCase):
             }
             brief = {
                 "enabled": True,
-                "patent_type": "utility_model",
+                "patent_type": "invention",
                 "structure_summary": "集成式电驱桥壳体",
                 "callout_mode": "overlay",
                 "parts_legend": [
@@ -132,7 +135,7 @@ class TestStructureLineartGate(unittest.TestCase):
                     encoding="utf-8",
                 )
             (case / "figure_plan.yaml").write_text(
-                f"patent_type: utility_model\nfigures:\n  - fig: 1\n    path: {img.name}\n    use_in_disclosure: true\n",
+                f"patent_type: invention\nfigures:\n  - fig: 1\n    path: {img.name}\n    use_in_disclosure: true\n",
                 encoding="utf-8",
             )
             report = run_check(case, enabled=True)
@@ -146,7 +149,7 @@ class TestStructureLineartGate(unittest.TestCase):
             structure = {"parts": [{"id": "1", "name": "基板"}], "relations": [], "uncertain": []}
             brief = {
                 "enabled": True,
-                "patent_type": "utility_model",
+                "patent_type": "invention",
                 "structure_summary": "x",
                 "callout_mode": "overlay",
                 "parts_legend": [{"id": "1", "name": "基板"}],

@@ -39,6 +39,7 @@ python skills/patent-search/tools/gp_search.py -q "(battery OR cell) (thermal ru
 ## 护栏
 
 - 结果不得冒充交底查新。
+- 需要在可见浏览器中核验网页结果时，若宿主安装了 `playwright-persistent-chrome` skill，按根 `SKILL.md` 的“可见浏览器协作”调用；记录实际页面证据，不把交互式核验结果冒充脚本的机读输出。
 - 本包只做公布站高级查询与点名后的 Google Patents 海外检索。单图或权要只生成公布站布尔式。覆盖精排是列表之后的可选旁路。
 - 海外检索每次运行一个请求、不重试；`gp_search.py` 退出码 4（限流）即结束本轮，细则见 `prompts/global_search.md`。
 

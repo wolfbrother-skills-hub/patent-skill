@@ -25,7 +25,7 @@
 
 - 对话中的本轮说明；用户 **@** 的文件或粘贴片段。
 - **`Read`** 当前作为基准的交底书 `.md`（路径由用户给出或对话中已出现）。
-- 实用新型 / 外观：迭代涉及附图或主题时，**必**处理案件目录 **`figure_plan.yaml`**（**无则创建、有则 Read 后重评**；并 Read structure/appearance schema 若存在）。
+- 发明案若使用结构图清单，迭代涉及附图时同步更新 `figure_plan.yaml` 与正文图号。
 
 **输出**
 
@@ -33,7 +33,6 @@
   **`{规范化案件名}_{YYYYMMDDHHmmss}.md`** + **`mermaid_render.py` 生成的同名 `.docx`**。  
 - 与 **Step 7 首次定稿**为**同一命名规则**（凡落盘交付均带时间戳），详见 **`disclosure_builder.md` §7.3 第 5 点**。  
 - 旧版 `.md`/`.docx` 保留在同目录，便于对照（用户明确要求覆盖时再覆盖）。
-- 实用/外观：材料或主题有变时，**同目录更新 `figure_plan.yaml`**（可覆盖该清单文件；正文仍用新时间戳），使入文图、相关性排序与 **`relates_to`** 与当前主题一致。
 
 版本历史依赖**同目录下多个带时间戳的文件**，不需要 `iterations/` 子目录或快照脚本。
 
@@ -66,12 +65,10 @@ python skills/patent-disclosure/tools/iteration_dialog_log.py --case-dir "{案�
 ## 建议执行顺序（短清单）
 
 1. 读本文 → 按上表选 `merger.md` 或 `correction_handler.md` 并 **`Read`**。
-2. **`Read`** 基准稿 + 本轮补充材料；实用/外观若改图或主题，**`Read`/`Write` `figure_plan.yaml`（无则创建）**。  
+2. **`Read`** 基准稿 + 本轮补充材料；若发明案已使用结构图清单且本轮改图，更新 `figure_plan.yaml`。
    - 若本轮**新增/更新**了目录内文件：再跑 **`tools/cad_scan.py -r …`**（规则同 `project_scan.md`「CAD / STEP」）。新补 `.tex` 则按 **`prompts/tex_scan.md`** 刷新清单。  
    - `ask_enable_step_parse` → **本轮成文不中断**；确认前不装依赖、不改 STEP 视图；**`## 交付后请确认` 第 1 条**再反问。`hint_export_step` → 该节第 1 条提示导出 STEP。  
-   - 外观：按 `image_gen.md` + `design_lineart_assist.md` 重评/补线稿（不问用户；实拍与线稿都入 md 与 Word；CAD 不入文）。  
-   - 实用：按 `image_gen.md` + `structure_lineart_assist.md` + `structure_lineart_compose.md` 重评/补线稿（不问用户；按件写出子 SVG 再拼总图；件号 overlay；CAD 不入文）。  
-3. 在稿内完成合并或纠正逻辑（自检 **8.1（发明：标题/术语/实施例）、8.2、8.3** 见 `disclosure_self_check.md`；实用/外观核 **8.4/8.5**）。术语族替换须 1.1 至第六章及 mermaid 整族对齐，机制不丢。  
+3. 在稿内完成合并或纠正逻辑（自检 **8.1（发明：标题/术语/实施例）、8.2、8.3** 见 `disclosure_self_check.md`）。术语族替换须 1.1 至第六章及 mermaid 整族对齐，机制不丢。
 4. **`Write`** 新时间戳 `.md` → 运行 **`mermaid_render.py -o`** 写出定稿图与 **`.docx`**。  
 5. 追加 **`交底书修订对话记录.md`**（**`iteration_dialog_log.py`** 或手工），见上文「修订对话记录」。  
 6. 在回复中写明新文件路径，并输出该模板要求的 **「合并摘要（留档）」**或 **「纠正摘要（留档）」**，其后按 **`prompts/delivery_confirm.md`** 输出 **`## 交付后请确认`**（含 figure_plan 是否同步；CAD/STEP 写在第 1 条）。

@@ -31,4 +31,4 @@
 
 1. **`Read`** `material_gate.md`，运行 `tools/material_gate.py --case-dir <目录>`
 2. `ok=0` → 终止并引导交底技能
-3. `ok=1` 后：`invention` / `utility_model` → `claim_strategy.md`；`design` → `design_application.md`
+3. `ok=1` 后：`invention` → `claim_strategy.md`；其他类型终止并说明不支持

@@ -4,6 +4,7 @@ from __future__ import annotations
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 PKG = Path(__file__).resolve().parents[1]
@@ -38,7 +39,7 @@ class MaterialGateTests(unittest.TestCase):
         self.assertEqual(result["type"], "invention")
         self.assertEqual(result["missing"], [])
 
-    def test_utility_missing_schema_and_plan(self) -> None:
+    def test_utility_disclosure_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             case = Path(td)
             _write(
@@ -48,55 +49,49 @@ class MaterialGateTests(unittest.TestCase):
             result = check_case(case)
         self.assertFalse(result["ok"])
         self.assertEqual(result["type"], "utility_model")
-        self.assertIn("structure_schema", result["missing"])
-        self.assertIn("figure_plan", result["missing"])
+        self.assertIn("unsupported_type", result["missing"])
 
-    def test_utility_complete(self) -> None:
-        with tempfile.TemporaryDirectory() as td:
-            case = Path(td)
-            _write(
-                case / "一种示例装置_20260101120000.md",
-                "# 技术交底书\n\n**专利类型**：实用新型\n",
-            )
-            _write(
-                case / "structure_schema.yaml",
-                "$schema: structure.schema\nversion: 1\nparts:\n  - id: '1'\n    name: 壳体\n",
-            )
-            _write(case / "figs" / "assembly.svg", "<svg xmlns='http://www.w3.org/2000/svg'/>\n")
-            _write(
-                case / "figure_plan.yaml",
-                "patent_type: utility_model\nfigures:\n"
-                "  - fig: 1\n    kind: lineart\n    path: figs/assembly.svg\n"
-                "    use_in_disclosure: true\n",
-            )
-            result = check_case(case)
-        self.assertTrue(result["ok"], result)
-        self.assertEqual(result["lineart"], 1)
-
-    def test_design_needs_photo_and_lineart(self) -> None:
+    def test_design_disclosure_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             case = Path(td)
             _write(
                 case / "一种灯具_20260101120000.md",
                 "# 技术交底书\n\n**专利类型**：外观设计\n",
             )
-            _write(
-                case / "appearance_schema.yaml",
-                "product_form: solid\nclaimed_faces: [主视]\n",
-            )
-            _write(case / "line.svg", "<svg xmlns='http://www.w3.org/2000/svg'/>\n")
-            _write(
-                case / "figure_plan.yaml",
-                "patent_type: design\nfigures:\n"
-                "  - fig: 1\n    kind: lineart\n    path: line.svg\n"
-                "    use_in_disclosure: true\n",
-            )
             result = check_case(case)
         self.assertFalse(result["ok"])
-        self.assertIn("photo", result["missing"])
-        self.assertNotIn("lineart", result["missing"])
+        self.assertEqual(result["type"], "design")
+        self.assertIn("unsupported_type", result["missing"])
 
-    def test_type_hint_overrides_header(self) -> None:
+    def test_non_invention_docx_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            case = Path(td)
+            path = case / "一种示例装置_20260101120000.docx"
+            xml = ('<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                   '<w:body><w:p><w:r><w:t>专利类型：实用新型</w:t></w:r></w:p></w:body></w:document>')
+            with zipfile.ZipFile(path, "w") as archive:
+                archive.writestr("word/document.xml", xml.encode("utf-8"))
+            result = check_case(case, type_hint="invention")
+        self.assertFalse(result["ok"])
+        self.assertIn("unsupported_type", result["missing"])
+        self.assertIn("type_mismatch", result["missing"])
+
+    def test_structure_schema_does_not_change_invention_type(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            case = Path(td)
+            _write(
+                case / "一种装置_20260101120000.md",
+                "# 技术交底书\n\n**专利类型**：发明\n",
+            )
+            _write(
+                case / "structure_schema.yaml",
+                "parts:\n  - id: '1'\n    name: 壳体\n",
+            )
+            result = check_case(case)
+        self.assertTrue(result["ok"])
+        self.assertEqual(result["type"], "invention")
+
+    def test_type_hint_cannot_override_header(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             case = Path(td)
             _write(
@@ -104,8 +99,9 @@ class MaterialGateTests(unittest.TestCase):
                 "# 技术交底书\n\n**专利类型**：发明\n",
             )
             result = check_case(case, type_hint="utility_model")
-        self.assertEqual(result["type"], "utility_model")
-        self.assertIn("structure_schema", result["missing"])
+        self.assertFalse(result["ok"])
+        self.assertIn("unsupported_type", result["missing"])
+        self.assertIn("type_mismatch", result["missing"])
 
 
 if __name__ == "__main__":

@@ -11,7 +11,7 @@ version: 2
 #
 # nodes[].role: core | satellite
 # nodes[].batch: now | next | reserve；next / reserve 须写 trigger
-# nodes[].patent_type: invention | utility_model | design
+# nodes[].patent_type: invention
 # nodes[].matrix_density: dense | sparse | unchecked；须与所在矩阵格一致
 # nodes[].material_ok: false 时不得列为本轮
 # nodes[].blocks: 挡住哪几条绕行路线（R 编号）

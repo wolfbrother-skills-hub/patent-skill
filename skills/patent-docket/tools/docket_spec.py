@@ -13,7 +13,7 @@ START_MODES = (
     "from_application",
     "resume",
 )
-PATENT_TYPES = ("invention", "utility_model", "design")
+PATENT_TYPES = ("invention",)
 ISSUE_KINDS = (
     "machine_format",
     "claim_form",

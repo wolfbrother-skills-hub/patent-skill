@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""实用新型结构线稿门禁：成文前默认开。无参考图则文生图。CAD 不得当线稿入文。
+"""发明专利结构线稿门禁：需要结构附图时使用。无参考图则文生图。CAD 不得当线稿入文。
 
   python tools/structure_lineart_gate.py --case-dir outputs/case --check
   python tools/structure_lineart_gate.py --case-dir outputs/case --prepare-jobs
@@ -89,8 +89,8 @@ def validate_brief(
     errors: list[str] = []
     if not brief.get("enabled"):
         errors.append("structure_lineart_brief.enabled 不为 true")
-    if (brief.get("patent_type") or "") != "utility_model":
-        errors.append("patent_type 须为 utility_model")
+    if (brief.get("patent_type") or "") != "invention":
+        errors.append("patent_type 须为 invention")
 
     views = brief.get("views") or []
     if not views:
@@ -313,7 +313,7 @@ def run_check(case_dir: Path, *, enabled: bool) -> dict[str, Any]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    p = argparse.ArgumentParser(description="实用新型结构线稿门禁（默认开；无参考图则文生图）")
+    p = argparse.ArgumentParser(description="发明专利结构线稿门禁（按需使用）")
     p.add_argument("--case-dir", type=Path, help="案件 outputs 目录")
     p.add_argument("--enable-structure-lineart", action="store_true", help="兼容旧旗标；默认已开启")
     p.add_argument("--skip-structure-lineart", action="store_true")

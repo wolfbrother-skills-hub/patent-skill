@@ -20,14 +20,14 @@
 | 有申请产出目录且存在 `问题清单.md` | `from_application` |
 | 交底和申请都有、用户说会稿/按清单闭环 | `from_application`（以最新申请目录为准） |
 
-专利类型：用户口头指定优先；否则交底 intake 默认发明。从零且用户未说类型 → 记 `invention`，在 tracker 写「类型未口头指定，按发明调度；要实用/外观请说明」。
+专利类型固定为 `invention`；若输入明确要求撰写其他类型材料，说明本案卷不支持。
 
 `case_id`：用户案件名或目录 slug，ASCII 连字符，不要空格。
 
 ## 3. 立案
 
 ```bash
-python skills/patent-docket/tools/init_docket.py --case-id "{slug}" --mode {from_zero|from_disclosure|from_application} --type {invention|utility_model|design}
+python skills/patent-docket/tools/init_docket.py --case-id "{slug}" --mode {from_zero|from_disclosure|from_application} --type invention
 ```
 
 已有路径则追加：

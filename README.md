@@ -2,7 +2,7 @@
 
 # 中国专利.skill
 
-> 专利点挖掘、交底书（发明/实用/外观）与申请文件编写；保护型 1+N 专利布局；专利蒸馏；按图或权要等多条件检索；通俗解读专利和地图探索；审查政策解读；辅助审查答复。
+> 专利点挖掘、发明专利交底书与申请文件编写；保护型 1+N 专利布局；专利蒸馏；按图或权要等多条件检索；通俗解读专利和地图探索；审查政策解读；辅助审查答复。
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue.svg)](https://www.python.org/)
@@ -44,7 +44,7 @@
 
 > **做了多年核心研发，专利发明人那一栏从没写过我的名字。**
 
-代码是自己敲的，方案是自己扛的，轮到交底书却卡在「专利点怎么挖、查新怎么写、框图和 Word 怎么一次交得出去」。本技能把这一环打通：覆盖发明 / 实用新型 / 外观设计，结构图与外观图都能读懂、写进交底；从项目材料梳出可申请的点，查新、脱敏、成文、迭代另存——让真正干活的人，也能把技术贡献写进可交付的交底书里。
+代码是自己敲的，方案是自己扛的，轮到交底书却卡在「专利点怎么挖、查新怎么写、框图和 Word 怎么一次交得出去」。本技能把这一环打通：聚焦发明专利，结合流程图、系统框图与必要的结构图写清方案；从项目材料梳出可申请的点，查新、脱敏、成文、迭代另存——让真正干活的人，也能把技术贡献写进可交付的交底书里。
 
 ### 专利通俗解读
 
@@ -106,27 +106,6 @@ Discuss this slot · <a href="mailto:handsomestWei@hotmail.com">handsomestWei@ho
 </td>
 <td width="50%" valign="top" align="center">
 <img src="docs/效果例-迭代更新.jpg" alt="迭代更新：新时间戳文件与交底书修订对话记录" width="100%" />
-</td>
-</tr>
-</table>
-
-### 实用新型 / 外观 · 看图与出图
-
-<table width="100%" border="1" cellpadding="12" cellspacing="0">
-<tr>
-<th width="33%" align="center">外观线稿<br><sub>从产品图自动提炼造型轮廓</sub></th>
-<th width="33%" align="center">实用新型线稿<br><sub>从结构图自动生成轮廓与部件序号引出</sub></th>
-<th width="34%" align="center">CAD 三维模型投影<br><sub>从工程模型自动提取等轴测等多视角</sub></th>
-</tr>
-<tr>
-<td width="33%" valign="top" align="center">
-<img src="docs/效果例-外观专利线稿.png" alt="外观辅助线稿：产品造型黑白线稿示意" width="100%" />
-</td>
-<td width="33%" valign="top" align="center">
-<img src="docs/效果例-实用新型专利线稿含部件序号引出线.png" alt="实用新型辅助线稿：结构线稿与部件序号引出线" width="100%" />
-</td>
-<td width="34%" valign="top" align="center">
-<img src="docs/效果例-cad提取等轴测投影图.png" alt="CAD 三维模型等轴测投影：从工程模型自动提取多视角示意" width="100%" />
 </td>
 </tr>
 </table>
@@ -222,7 +201,7 @@ Discuss this slot · <a href="mailto:handsomestWei@hotmail.com">handsomestWei@ho
 <tr>
 <td nowrap width="1%"><a href="skills/patent-disclosure/README.md">patent-disclosure</a></td>
 <td nowrap width="1%">交底书编写</td>
-<td>不会写专利也没关系：材料丢进来，挖出真正能保护的点、查一圈在先技术，直接变成能交差的交底书（发明 / 实用新型 / 外观）。有现成专利当范文，可先蒸馏再照着写</td>
+<td>不会写专利也没关系：材料丢进来，挖出真正能保护的点、查一圈在先技术，直接变成能交差的交底书（发明专利）。有现成专利当范文，可先蒸馏再照着写</td>
 <td>「交底书」</td>
 <td nowrap width="1%"><a href="skills/patent-disclosure/README.md">详情</a></td>
 </tr>

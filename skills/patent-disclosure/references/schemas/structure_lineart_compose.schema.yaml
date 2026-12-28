@@ -1,4 +1,4 @@
-# StructureLineartCompose — 实用新型结构线稿「按件拼装」合同
+# StructureLineartCompose — 发明专利结构线稿「按件拼装」合同
 #
 # 每个可见部件一个可单独打开的子 SVG（parts/{视}_{id}.svg），总图相对引用后再叠成总图。
 # 件号仍由 structure_callout_overlay 注入，不压扁零件层、不把整图 base64+clip 进总 SVG。

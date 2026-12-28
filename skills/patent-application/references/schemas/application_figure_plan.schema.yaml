@@ -5,7 +5,7 @@
 ```yaml
 $schema: application_figure_plan
 version: 1
-patent_type: invention   # invention | utility_model
+patent_type: invention
 figures:
   - fig: 1
     kind: block_diagram  # 见下方
@@ -24,7 +24,6 @@ figures:
 | `section` | 权要写到内部、腔体、剖视 | 交底 `relates_to: section_of` 线稿升格；没有则 `pending` |
 | `exploded` | 权要写到拆装、套设、分解 | 交底 `exploded_of` 线稿升格；没有则 `pending` |
 | `multi_state` | 权要写了第一/第二状态、锁定/触发 | 交底多状态图或 `pending` |
-| `lineart` | 实用新型交底入文结构图 | `compose_application_figure.py` |
 | `source_image` | 用户点名或交底已入文的场景图 | 原图入文 |
 
 `covers`：该图应能看见的件号或模块名。框图填模块名，结构图填 `parts.id`。  

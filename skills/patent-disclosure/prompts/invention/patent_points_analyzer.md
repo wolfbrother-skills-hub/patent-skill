@@ -1,6 +1,6 @@
 # 专利点挖掘与融合（Step 3–4 · 发明）
 
-**本文件仅用于专利类型 = 发明（默认）。** 实用新型用 `../utility_model/patent_points.md`；外观用 `../design/patent_points.md`。
+**本文件用于发明专利点挖掘。**
 
 ## Step 3：候选专利点
 

@@ -11,6 +11,6 @@ items:
   E1: { score: null, evidence: "演示案未写产品线年限" }
   E2: { score: 1, evidence: "演示：同申请人已有双关节、腿部模块等公开案" }
   E3: { score: null, evidence: "无许可或标准线索" }
-  F1: { score: 2, evidence: "演示：P1 实用新型、P3 双关节均可脱离核心单独实施" }
+  F1: { score: 2, evidence: "演示：P1 装配方法、P3 双关节均可脱离核心单独实施" }
   F2: { score: 2, evidence: "演示：P1、P2 为 improve，P3 为 alternative，均不复述核心" }
   F3: { score: 2, evidence: "演示：外围节点均有已公开文本" }

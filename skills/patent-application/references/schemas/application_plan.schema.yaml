@@ -3,7 +3,7 @@
 ```yaml
 $schema: application_plan
 version: 1
-patent_type: invention   # invention | utility_model | design
+patent_type: invention
 case_dir: ""             # 用户指定的交底目录
 disclosure: ""           # 门禁用到的交底文件
 status: draft            # draft | incomplete

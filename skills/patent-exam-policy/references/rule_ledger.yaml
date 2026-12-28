@@ -66,8 +66,7 @@ items:
     section: 第一部分第三章第4.2节
     effective_on: 2024-01-20
     verified_on: 2026-12-08
-    embedded_in:
-      - skills/patent-disclosure/references/design_view_cnipa.md
+    embedded_in: []
     note: 84 号令的 23 项修改不涉及第一部分第三章
     sources: []
   - id: R07

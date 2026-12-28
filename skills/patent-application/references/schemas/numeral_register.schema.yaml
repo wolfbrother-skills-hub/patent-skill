@@ -1,6 +1,6 @@
 # NumeralRegister — 件号 / 图号登记（图 ↔ 权要 ↔ 说明书）
 
-实用新型与写了装置件号的发明使用 `parts`。发明仅有流程图时，`parts` 可空，改填 `figures`。
+写了装置件号的发明使用 `parts`。发明仅有流程图时，`parts` 可空，改填 `figures`。
 
 ```yaml
 $schema: numeral_register

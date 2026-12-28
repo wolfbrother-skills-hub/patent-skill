@@ -33,7 +33,7 @@ from route_lib import (
 )
 from stdio_utf8 import ensure_utf8_stdio
 
-TYPE_ZH = {"invention": "发明", "utility_model": "实用新型", "design": "外观设计"}
+TYPE_ZH = {"invention": "发明"}
 CORE_RULES = (
     "以核心件为基准做迭代（交底包 `iteration_context.md` → `correction_handler.md` 或 `merger.md`），**另存新时间戳**，不覆盖核心件。",
     "第五章只留上面的独权必要特征。从核心件拿掉的内容按「去向」处理：下放从属的写成从属退路，转外围的不在本件展开，其余删除。",

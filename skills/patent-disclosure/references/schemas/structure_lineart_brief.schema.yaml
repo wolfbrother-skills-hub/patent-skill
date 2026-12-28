@@ -1,8 +1,8 @@
-# StructureLineartBrief — 实用新型结构线稿描述合同
+# StructureLineartBrief — 发明专利结构线稿描述合同
 
-仅用于**实用新型**交底：按 `prompts/image_gen.md` 选用已有合格线稿或大模型生成轮廓，并按 **StructureSchema.parts** 叠部件序号。  
-**成文前必做**；不问用户。CAD 投影不是线稿，不得入文。  
-与外观 `design_lineart_brief` **分文件**，勿混用。
+仅用于发明专利中需要展示装置结构的交底：按 `prompts/image_gen.md` 选用已有合格线稿或大模型生成轮廓，并按 **StructureSchema.parts** 叠部件序号。
+有结构附图时使用。CAD 投影不是线稿，不得入文。
+
 
 落盘：案件目录 **`structure_lineart_brief.yaml`**（与 `structure_schema.*` / `figure_plan.yaml` 同级）。
 
@@ -10,7 +10,7 @@
 $schema: structure_lineart_brief
 version: 1
 enabled: true
-patent_type: utility_model
+patent_type: invention
 structure_ref: structure_schema.yaml
 figure_plan_ref: figure_plan.yaml
 product_name: ""
@@ -63,7 +63,7 @@ views:
 - 跨图同一部件使用不同件号  
 - 为画图自创子件号，或把同一 `parts.id` 拆成多块拼装组（筋/齿/螺栓圈/剖面线）  
 - 将线稿写成「已按国知局规范绘制的正式附图」  
-- 套用 `design_lineart_*` 处理实用新型（反之亦然）  
+
 - 在外形轮廓层画剖切箭头、点划中心线、尺寸线或件号（剖视用 `figure_plan.relates_to`）
 
 ## 与 figure_plan

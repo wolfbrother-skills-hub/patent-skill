@@ -9,7 +9,7 @@
 材料门禁通过后运行，可多次 `--ref`：
 
 ```bash
-python skills/patent-application/tools/distill_ref.py --ref <档案目录或档案id> --type <invention|utility_model|design> --stage application
+python skills/patent-application/tools/distill_ref.py --ref <档案目录或档案id> --type invention --stage application
 ```
 
 | 输出 | 读什么 |

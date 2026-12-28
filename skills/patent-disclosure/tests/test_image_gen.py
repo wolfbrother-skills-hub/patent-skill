@@ -19,7 +19,6 @@ from image_gen import (
     FALLBACK,
     attach_job_mode,
     decide_mode,
-    is_design_photo_for_disclosure,
     is_qualified_existing_lineart,
     is_source_candidate,
 )
@@ -103,39 +102,9 @@ class TestImageGen(unittest.TestCase):
         empty = attach_job_mode({"source_paths": []}, {"mode": GEN_TXT2IMG})
         self.assertEqual(empty["gen_mode"], GEN_TXT2IMG)
 
-    def test_design_photos_listed_for_disclosure(self):
-        with tempfile.TemporaryDirectory() as td:
-            case = Path(td)
-            photo = _png(case, "product.png")
-            cad = _png(case, "cad.png")
-            plan = {
-                "patent_type": "design",
-                "figures": [
-                    {
-                        "kind": "photo_clean",
-                        "path": photo.name,
-                        "relevance": 80,
-                        "quality": 80,
-                        "score": 80,
-                        "role": "perspective",
-                    },
-                    {
-                        "kind": "cad",
-                        "path": cad.name,
-                        "relevance": 90,
-                        "quality": 90,
-                        "score": 90,
-                        "role": "reference",
-                    },
-                ],
-            }
-            self.assertTrue(is_design_photo_for_disclosure(plan["figures"][0], case))
-            self.assertFalse(is_design_photo_for_disclosure(plan["figures"][1], case))
-            d = decide_mode(plan, case)
-            self.assertTrue(d["design_photos_in_disclosure"])
-            self.assertEqual(len(d["design_photos"]), 1)
-            self.assertEqual(d["rules"]["design_embed_md_and_docx"], ["photo_clean", "lineart"])
-            self.assertTrue(d["cad_never_in_disclosure"])
+    def test_other_patent_types_are_rejected(self):
+        with self.assertRaisesRegex(ValueError, "仅支持发明"):
+            decide_mode({"patent_type": "design", "figures": []}, Path("."))
 
 
 if __name__ == "__main__":

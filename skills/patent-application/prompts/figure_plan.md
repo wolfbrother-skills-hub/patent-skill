@@ -13,7 +13,6 @@
 | 内部、内设、腔体、剖视 | `section` |
 | 可拆卸、分解、依次套设、从…拆出 | `exploded` |
 | 第一/第二状态、锁定/触发、切换至 | `multi_state` |
-| 实用新型交底入文线稿 | 保留 `lineart`，再按上行补缺 |
 | 点名场景图 | `source_image` |
 
 发明方法独权默认要流程图；另有系统独立权项则加框图。不要为了凑套图去画权要没写到的剖视/爆炸。
@@ -29,4 +28,4 @@ python skills/patent-application/tools/plan_figures.py \
   --out <产出>/figures/figure_plan.yaml
 ```
 
-实用新型加上 `--disclosure-plan <交底>/figure_plan.yaml`。看 `APPLICATION_FIG_PLAN:`。再按 `figures.md` 出图，种类须落在本清单里。
+发明案已有结构图清单时，可加 `--disclosure-plan <交底>/figure_plan.yaml`。看 `APPLICATION_FIG_PLAN:`。再按 `figures.md` 出图，种类须落在本清单里。

@@ -306,7 +306,7 @@ def build_figure_plan_seed(
     out_path: Path,
     theme_summary: str,
     schema_ref: str = "structure_schema.yaml",
-    patent_type: str = "utility_model",
+    patent_type: str = "invention",
 ) -> dict[str, Any]:
     """CAD views are material only: kind=cad, never disclosure lineart."""
     figures: list[dict[str, Any]] = []
@@ -378,7 +378,7 @@ def build_structure_seed(tree: dict[str, Any], out_path: Path) -> dict[str, Any]
             "装配树来自 STEP 自动解析，件名可能为特征名/空名；须对照视图修订",
             "连接关系未从 STEP 推断，须识图后填写 relations",
         ],
-        "not_utility_model_signals": [],
+
         "cad_assembly_method": tree.get("method"),
     }
     _write_yaml(out_path, seed)

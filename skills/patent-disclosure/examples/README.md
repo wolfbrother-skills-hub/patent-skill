@@ -5,8 +5,6 @@
 | 路径 | 类型 | 说明 |
 |------|------|------|
 | `example_batch_job_scheduler/` | 发明 | 虚构「批任务调度」；扫 `knowledge/` |
-| `example_utility_model_ev_powertrain/` | 实用新型 | 电驱桥壳体教学 brief；展台实拍作参考；文生图出结构线稿 |
-| `example_design_desk_lamp/` | 外观设计 | 折臂台灯教学 brief；国内媒体实拍 |
 
 扫描路径请用本包前缀，例如：
 

@@ -169,7 +169,7 @@ class InitAndEmitTests(unittest.TestCase):
         doc = empty_docket(
             case_id="demo-case",
             start_mode="from_application",
-            patent_type="utility_model",
+            patent_type="invention",
             max_rounds=3,
             application_dir="outputs/patent-application/demo",
             issues_md="outputs/patent-application/demo/问题清单.md",
@@ -188,7 +188,16 @@ class InitAndEmitTests(unittest.TestCase):
         ]
         text = render_tracker(doc)
         self.assertIn("I-01", text)
-        self.assertIn("实用新型", text)
+        self.assertIn("发明", text)
+
+    def test_non_invention_docket_rejected(self) -> None:
+        doc = empty_docket(
+            case_id="demo-case",
+            start_mode="from_zero",
+            patent_type="utility_model",
+            max_rounds=3,
+        )
+        self.assertTrue(any("patent_type" in e for e in validate_docket(doc)))
 
 
 if __name__ == "__main__":

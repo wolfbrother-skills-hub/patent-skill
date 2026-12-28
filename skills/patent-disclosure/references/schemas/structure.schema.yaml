@@ -1,6 +1,6 @@
 # StructureSchema — 产品形状 / 构造事实合同
 
-用于实用新型交底（发明案写装置结构时也可填）。入文以同目录 `figure_plan.yaml` 为准。
+用于发明交底中需要描述装置结构的场景。入文以同目录 `figure_plan.yaml` 为准。
 
 ```yaml
 $schema: structure.schema
@@ -22,7 +22,7 @@ spatial: []            # 上下/内外/同轴/阵列等短句
 function_of_structure: []  # 该结构解决什么问题（非纯方法步骤）
 delta_hypothesis: []   # 相对常见结构可能新在哪
 uncertain: []          # 看不清 / 原文未写明。禁止再写入 parts，禁止写进权要/说明书确定句
-not_utility_model_signals: []  # 若更像方法/外观，列于此供分流
+
 ```
 
 ## 必填

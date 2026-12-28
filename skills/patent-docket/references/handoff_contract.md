@@ -5,7 +5,7 @@
 ## 必传
 
 - `case_id`
-- `patent_type`（invention / utility_model / design）
+- `patent_type`（固定为 invention）
 - 本轮 `phase` 与 `round`
 - **目录或文件的工作区相对路径**（交底目录、交底 md、申请目录、问题清单、材料目录）
 - 本轮允许处理的 **issue id 列表**（如 `I-03,I-07`）及 disposition

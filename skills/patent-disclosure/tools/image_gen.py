@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Shared lineart generation planner for design + utility_model.
+"""Optional structure lineart planner for invention disclosures.
 
 Disclosure lineart has exactly two origins:
   1. existing material already marked kind=lineart and scoring pass
@@ -7,7 +7,6 @@ Disclosure lineart has exactly two origins:
 
 CAD projections (kind=cad) are ordinary source material only. They never skip
 generation, never count as lineart, and never enter the disclosure as-is.
-Design disclosures also embed clean product photos (photo_clean) in md+docx.
 
   python tools/image_gen.py --case-dir outputs/case
 """
@@ -38,7 +37,6 @@ IMAGE_SUFFIXES = {
 
 LINEART_KIND = "lineart"
 CAD_KIND = "cad"
-PHOTO_CLEAN_KIND = "photo_clean"
 SOURCE_KINDS = ("photo_clean", "cad", "other", "photo_scene")
 MIN_LINEART_SCORE = 70.0
 MIN_SOURCE_SCORE = 50.0
@@ -112,29 +110,6 @@ def is_qualified_existing_lineart(fig: dict[str, Any], case_dir: Path) -> bool:
     return bool(raw) and file_ok(case_dir, raw)
 
 
-def is_design_photo_for_disclosure(fig: dict[str, Any], case_dir: Path) -> bool:
-    """Design disclosures embed clean product photos in md+docx. CAD never qualifies."""
-    if _kind(fig) != PHOTO_CLEAN_KIND:
-        return False
-    if _role(fig) == "rejected":
-        return False
-    if composite_score(fig) < MIN_SOURCE_SCORE:
-        return False
-    raw = str(fig.get("path") or "").strip()
-    return bool(raw) and file_ok(case_dir, raw)
-
-
-def pick_design_photos(plan: dict[str, Any], case_dir: Path) -> list[dict[str, Any]]:
-    out = []
-    for fig in plan.get("figures") or []:
-        if isinstance(fig, dict) and is_design_photo_for_disclosure(fig, case_dir):
-            item = dict(fig)
-            item["resolved_path"] = str(resolve_path(case_dir, str(fig.get("path") or "")))
-            item["composite_score"] = composite_score(fig)
-            out.append(item)
-    return out
-
-
 def is_source_candidate(fig: dict[str, Any], case_dir: Path) -> bool:
     """Ordinary material that may feed img2img. Includes CAD. Excludes lineart."""
     if _kind(fig) == LINEART_KIND:
@@ -185,8 +160,9 @@ def decide_mode(plan: dict[str, Any], case_dir: Path) -> dict[str, Any]:
     existing = qualified_lineart(plan, case_dir)
     sources = pick_sources(plan, case_dir)
     cad_only_sources = [s for s in sources if _kind(s) == CAD_KIND]
-    patent_type = str(plan.get("patent_type") or "").strip().lower()
-    design_photos = pick_design_photos(plan, case_dir) if patent_type == "design" else []
+    patent_type = str(plan.get("patent_type") or "invention").strip().lower()
+    if patent_type != "invention":
+        raise ValueError("仅支持发明专利结构线稿")
     if existing:
         mode = GEN_EXISTING
         fallback = ""
@@ -204,18 +180,15 @@ def decide_mode(plan: dict[str, Any], case_dir: Path) -> dict[str, Any]:
         "patent_type": patent_type,
         "cad_never_lineart": True,
         "cad_never_in_disclosure": True,
-        "design_photos_in_disclosure": patent_type == "design",
         "qualified_lineart": existing,
         "source_images": sources,
-        "design_photos": design_photos,
         "cad_as_material_only": cad_only_sources,
         "rules": {
             "lineart_origins": [GEN_EXISTING, "llm_img2img_or_txt2img"],
             "img2img_unavailable": FALLBACK,
             "min_lineart_score": MIN_LINEART_SCORE,
             "min_source_score": MIN_SOURCE_SCORE,
-            "design_embed_md_and_docx": ["photo_clean", "lineart"],
-            "utility_embed": ["lineart"],
+            "invention_structure_lineart": ["lineart"],
         },
     }
 
@@ -275,7 +248,11 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps({"ok": False, "error": f"missing dir: {case_dir}"}), file=sys.stderr)
         return 2
     plan = load_plan(case_dir) or {"figures": []}
-    decision = decide_mode(plan, case_dir)
+    try:
+        decision = decide_mode(plan, case_dir)
+    except ValueError as exc:
+        print(json.dumps({"ok": False, "error": str(exc)}, ensure_ascii=False), file=sys.stderr)
+        return 2
     print(json.dumps(decision, ensure_ascii=False, indent=2))
     print(
         f"IMAGE_GEN: mode={decision['mode']} skip={str(decision['skip_generation']).lower()}",

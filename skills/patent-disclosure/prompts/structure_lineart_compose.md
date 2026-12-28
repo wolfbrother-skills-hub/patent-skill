@@ -1,9 +1,9 @@
-# 实用新型结构线稿 · 按件拼装（独立模块）
+# 发明专利结构线稿 · 按件拼装（独立模块）
 
-**何时读**：`structure_lineart_assist.md` 已出（或已有）无号轮廓之后、写锚点叠标之前。成文前必做。  
+**何时读**：`structure_lineart_assist.md` 已出（或已有）无号轮廓之后、写锚点叠标之前。有结构附图时使用。
 **合同**：`references/schemas/structure_lineart_compose.schema.yaml`  
 **脚本**：`tools/structure_lineart_compose.py`  
-**不要**把本文件与外观 `design_lineart_*` 混用。
+
 
 目标：交付物的**可编辑源**是「子文件 + 总图引用」，不是一张嵌了整图的扁 SVG。
 

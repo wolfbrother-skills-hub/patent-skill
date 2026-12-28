@@ -85,29 +85,11 @@ python skills/patent-disclosure/tools/run_step_to_views.py --enable-step-parse \
 - **禁止**把 CadQuery 装进主环境 / 3.13。本机已是 3.11 或 3.12 时用当前解释器建 venv，**不要**强行再装 3.10。
 - 产出：`views/*.svg`（必有）；`views/*.png`（有 Cairo 或浏览器时）；`assembly_tree.yaml`、`structure_schema.seed.yaml`、`figure_plan.seed.yaml`。无 PNG 时 figure_plan 用 SVG。
 - `figure_plan.seed.yaml` 里 CAD 条为 `kind: cad`、`use_in_disclosure: false`、`role: reference`：**不是线稿，不得入文**。
-- 随后按 `fill_structure_schema.md` 审改 seed：识图重评 `relevance` / `quality` / `score`，CAD 条保持不入文。再跑 `image_gen.py`：有合格线稿才跳过生成，否则以高分 CAD/实拍为参考图生图，或文生图。另存新时间戳交底稿。
+- 发明案需要结构图时，可按 `fill_structure_schema.md` 审改 seed，并按 `image_gen.md` 生成或选用必要线稿。CAD 投影作为参考，正文是否入文仍按发明交底的附图规则判断。另存新时间戳交底稿。
 - **禁止**无 `--enable-step-parse`（且无环境变量 `PATENT_SKILL_STEP_PARSE=1`）时强行转换。
 - 用户回复 **否**：记录决定，保留已交付稿；可在 **`## 交付后请确认` 第 1 条**保留「日后可再开 STEP 解析」一句。
 
 **后缀**：`.step`/`.stp` 为可解析目标；原生 CAD（`.sldprt`/`.sldasm`/`.ipt`/`.iam`/`.prt`/`.asm`/`.catpart`/…）见 `tools/cad_formats.py`，**本技能不直接解析**。
-
-## 外观线稿（必做）
-
-仅**外观设计**。细则：`prompts/image_gen.md` + `prompts/design_lineart_assist.md`。
-
-- **默认开**；**不问用户**。填 Appearance + figure_plan 后跑 `image_gen.py`，再写 brief / 出门禁 / 生成或选用线稿。
-- 线稿只有两条路：材料已有合格 `kind: lineart`，或大模型生成（图生图 → 失败则先描述再文生图）。
-- 干净实拍 **和** 线稿都写入交底 Markdown 与 Word。实拍不得标成线稿。CAD 不入文。
-- 仅用户明确不要线稿或 `PATENT_SKILL_SKIP_LINEART=1` 才跳过。
-
-## 实用新型结构线稿（必做）
-
-仅**实用新型**。细则：`prompts/image_gen.md` + `prompts/structure_lineart_assist.md` + `prompts/structure_lineart_compose.md`。
-
-- **默认开**；**不问用户**。填 Structure + figure_plan 后跑 `image_gen.py`。
-- CAD 投影 **不是**线稿、**不得**入文；分数够才可能作图生图参考。
-- 轮廓按 `parts` **拼装**为子 SVG + 总图相对引用，序号层推荐 **overlay 注入**（禁止自创件号）。勿与 `design_lineart_*` 混用。
-- 仅用户明确不要线稿或 `PATENT_SKILL_SKIP_LINEART=1` 才跳过。
 
 ## Office 文档与 PDF（.docx / .pptx / .pdf）：必先转换再读
 
@@ -134,18 +116,7 @@ Agent **不得**因「只能舒适读取文本」而**遗漏**扫描根内的 Wo
 - **例外（才 Read 识图）**：用户**点名**某图片路径或说「这张图是场景示意，补充到交底书」；或某图已嵌在已转换 Office 的 `_media` 且正文当技术示意图引用。
 - Word/PPT/PDF 转换后，嵌入图已在 **`![](相对路径)`** 中体现，**以 Markdown 文本扫描为主**即可；不要为了找图去扫整个前端工程。
 
-点名之后：理解图上对象与图例 → 判别（技术示意图 / 拓扑 / 流程照片 / 结构 / 界面截屏 / 图标切图 / 营销场景）→ 匹配章节。图标、切图、营销场景不入文并说明原因。技术示意图拷到案件 `assets/`，在 3.1 或第六章编号嵌入，不要改画。这与外观 `photo_scene`（棚拍/包装默认不入文）不是一类，不要套那条挡技术环境图。
-
-## 按专利类型加扫（实用 / 外观）
-
-当前类型为**实用新型**或**外观设计**时，在通用优先级之外**额外**关注：
-
-| 类型 | 加扫重点 |
-|------|----------|
-| 实用新型 | 装配图、爆炸图、结构说明、`structure_*.yaml/json`、零件表；再按 `prompts/fill_structure_schema.md` 识图填表并写出 **`figure_plan.yaml`** |
-| 外观设计 | 按要点落面收正投影/立体图（非默认六视；官方全称）、效果图、色彩说明、`appearance_*.yaml/json`；再按 `prompts/fill_appearance_schema.md` 与 `references/design_view_cnipa.md` 填表并写出 **`figure_plan.yaml`** |
-
-独立结构/外观附图（用户点名或 schema `source_images`）**需要** Read 识图，不适用下方「sample_assets 跳过」惯例。
+点名之后：理解图上对象与图例 → 判别（技术示意图 / 拓扑 / 流程照片 / 结构 / 界面截屏 / 图标切图 / 营销场景）→ 匹配章节。图标、切图、营销场景不入文并说明原因。技术示意图拷到案件 `assets/`，在 3.1 或第六章编号嵌入，不要改画。技术环境图是否入文按与发明方案的关系判断。
 
 ## 示例案件 `knowledge/`（练习时勿漏）
 
@@ -158,19 +129,3 @@ Agent **不得**因「只能舒适读取文本」而**遗漏**扫描根内的 Wo
 | `docs/sample_architecture_review.docx` | **先** `tools/docx_to_md.py` → 再 Read 生成的 `.md` |
 | `docs/sample_scheduler_deck.pptx` | **先** `tools/pptx_to_md.py` → 再 Read 生成的 `.md` |
 | `docs/sample_assets/*.png` | **跳过**单独精读（内容已由 Office 内嵌图 + 转换 MD 覆盖） |
-
-### 实用新型 · `skills/patent-disclosure/examples/example_utility_model_ev_powertrain/knowledge/`
-
-| 路径 | 动作 |
-|------|------|
-| `docs/structure_brief.md` | Read（主材料；部件表与建议剖视/爆炸/局部） |
-| `assets/*.jpg` | 展台实拍，**须**识图打分；`kind` 为 `photo_clean` / `photo_scene`，**不入文**；本案例无合格线稿，成文前按 brief **文生图** |
-
-教学用 STEP 不在本示例：见 `skills/patent-disclosure/tests/fixtures/cad/demo_snap_plate.step`（`cad_scan` / `gen_demo_snap_step.py`）。
-
-### 外观 · `skills/patent-disclosure/examples/example_design_desk_lamp/knowledge/`
-
-| 路径 | 动作 |
-|------|------|
-| `docs/design_brief.md` | Read |
-| `assets/*.{jpg,png}` | **须**识图填 AppearanceSchema + **`figure_plan.yaml`**（教学用；勿依赖预填 yaml；场景图默认低优先级） |

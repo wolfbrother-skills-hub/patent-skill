@@ -52,7 +52,7 @@ git clone <本仓库 URL> "$env:USERPROFILE\.cursor\skills\patent-disclosure-ski
 
 若未使用上述 `skills/` 布局，也可**直接用 Cursor 打开本仓库根目录**作为工作区。分步指令在：
 
-- `skills/patent-disclosure/prompts/`（交底；含 `invention/`、`utility_model/`、`design/`、填表 / 线稿）
+- `skills/patent-disclosure/prompts/`（发明交底；含 `invention/`、附图与公式）
 - `skills/patent-layout/prompts/`（专利布局；须显式）
 - `skills/patent-application/prompts/`（申请文件四件套；须指定交底目录）
 - `skills/patent-docket/prompts/`（交底到申请一趟串起来；须显式）
@@ -84,6 +84,8 @@ python skills/patent-disclosure/tools/browser.py --probe
 - 没有 Playwright 包：再执行一次上面的 `pip install -r requirements.txt`。
 - 本机既无 Chrome 也无 Edge：才执行 `python -m playwright install chromium`（整机一次即可）。
 
+若宿主另装有 `playwright-persistent-chrome` skill，可在需要可见网页核验、用户协助登录等交互时调用它。该 skill 使用 Node.js Playwright，不能替代本仓脚本与单测所需的 Python `playwright` 包；不必为它额外修改本仓依赖。
+
 无可用浏览器时，发明仍可先交 **Markdown**（mermaid 围栏保留）；Word 里框图可能先是代码块，补齐浏览器后重跑 `skills/patent-disclosure/tools/mermaid_render.py` 即可。
 
 公式进 Word 走 **OMML**（`latex2mathml`，已在 `requirements.txt`）。**不要**为默认交底安装 matplotlib。仅当定稿 stderr 出现 `omml_text_fallback`、且用户回复「是」之后，才：
@@ -92,8 +94,6 @@ python skills/patent-disclosure/tools/browser.py --probe
 pip install matplotlib
 python skills/patent-disclosure/tools/md_to_docx.py -i 定稿.md -o 定稿.docx --base-dir 定稿目录 --math-render
 ```
-
-**实用新型 / 外观**定稿以各类型 `skills/patent-disclosure/prompts/utility_model|design/disclosure_builder.md` 为准：填表产出 `structure_schema`/`appearance_schema` + **`figure_plan.yaml`**，成文只嵌清单入文图（结构图或视图；docx 对实用建议、对外观可选）。不跑发明 mermaid 时，仍建议装 `requirements.txt`（扫 Word/PPT、出 docx）。
 
 扫描目录里有 **PDF** 时再装：
 
@@ -121,19 +121,6 @@ CadQuery 只进隔离 venv（Python **3.10–3.12**，本机已是 3.11/3.12 不
 
 与主 `requirements.txt` **独立**。细则见 `skills/patent-disclosure/prompts/project_scan.md`「CAD / STEP」、`skills/patent-disclosure/tools/README.md`。
 
-## 外观 / 实用新型线稿（成文前必做）
-
-不问用户。先规划再出图。仅 `PATENT_SKILL_SKIP_LINEART=1` 或用户明确不要线稿才跳过。CAD 投影不是线稿、不得入文。
-
-```bash
-python skills/patent-disclosure/tools/image_gen.py --case-dir outputs/{案件}
-python skills/patent-disclosure/tools/design_lineart_gate.py --case-dir outputs/{案件} --prepare-jobs
-python skills/patent-disclosure/tools/structure_lineart_gate.py --case-dir outputs/{案件} --prepare-jobs
-python skills/patent-disclosure/tools/structure_lineart_compose.py --case-dir outputs/{案件}
-```
-
-流程见 `skills/patent-disclosure/prompts/image_gen.md`、`design_lineart_assist.md`、`structure_lineart_assist.md`、`structure_lineart_compose.md`。结构线稿按 `parts` 写出子 SVG 再拼总图、再 overlay 件号，禁止自创件号。
-
 ## 可选：国知局公布公告站抓取（交底查新与著录检索）
 
 若需使用交底轻量查新 **`skills/patent-disclosure/tools/crawl/cnipa_epub_search.py`**（一词一页）或著录检索 **`skills/patent-search/tools/cnipa_search.py`**（[epub.cnipa.gov.cn](http://epub.cnipa.gov.cn/)）：
@@ -143,7 +130,7 @@ pip install -r skills/patent-disclosure/tools/crawl/requirements-cnipa.txt
 python skills/patent-disclosure/tools/browser.py --probe
 # 仅当 probe 显示无 Chrome/Edge 且无自带 Chromium 时：
 # python -m playwright install chromium
-python skills/patent-disclosure/tools/crawl/cnipa_epub_search.py --type utility_model 卡扣
+python skills/patent-disclosure/tools/crawl/cnipa_epub_search.py --type invention 智能体发现
 # 著录检索：默认只翻 config.yaml 的 max_pages；对话或 --max-pages 可改
 python skills/patent-search/tools/cnipa_search.py --inventor "发明人姓名" \
   --applicant "申请主体一" \

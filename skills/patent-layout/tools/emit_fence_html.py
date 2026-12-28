@@ -55,8 +55,8 @@ DISCLAIMER = "保护型 1+N 立项草案，用于决定这一轮写哪几件交�
 FILING_DEFAULT = "核心与本轮外围同日提交。核心正文不写外围细节，避免成为外围的抵触申请；下轮外围宜在核心公布前提交。"
 FILING_EXISTING = "核心已申请或已授权：外围宜在核心公布前提交，避免核心成为外围的现有技术。"
 ROLE_ZH = {"core": "核心", "satellite": "外围"}
-TYPE_ZH = {"invention": "发明", "utility_model": "实用新型", "design": "外观"}
-TYPE_SHORT = {"invention": "发明", "utility_model": "实用", "design": "外观"}
+TYPE_ZH = {"invention": "发明"}
+TYPE_SHORT = {"invention": "发明"}
 SOURCE_ZH = {
     "disclosure": "首篇交底",
     "draft": "草稿 / 项目材料",

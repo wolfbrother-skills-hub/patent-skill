@@ -144,6 +144,13 @@ class FamilyTests(unittest.TestCase):
     def test_running_example_is_valid(self) -> None:
         self.assertEqual(self._errors(), [])
 
+    def test_non_invention_nodes_are_rejected(self) -> None:
+        for patent_type in ("utility_model", "design"):
+            with self.subTest(patent_type=patent_type):
+                family = copy.deepcopy(self.fam)
+                family["nodes"][1]["patent_type"] = patent_type
+                self.assertTrue(any("patent_type 须 invention" in e for e in validate_family(family)))
+
     def test_title_and_strategy(self) -> None:
         self.fam["title"] = "族树"
         self._assert_mentions("专利布局")

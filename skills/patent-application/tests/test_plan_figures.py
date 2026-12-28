@@ -38,7 +38,7 @@ class PlanFiguresTests(unittest.TestCase):
             ]
         }
         claims = "1. 一种装置，所述壳体可拆卸连接端盖。\n"
-        figs = suggest_figures(claims, patent_type="utility_model", disclosure_plan=plan)
+        figs = suggest_figures(claims, patent_type="invention", disclosure_plan=plan)
         kinds = [item["kind"] for item in figs]
         self.assertIn("lineart", kinds)
         self.assertIn("exploded", kinds)
@@ -53,6 +53,12 @@ class PlanFiguresTests(unittest.TestCase):
         plan = build_plan("1. 一种方法，包括以下步骤：步骤一，采集。\n")
         self.assertEqual(plan["$schema"], "application_figure_plan")
         self.assertTrue(plan["figures"])
+
+    def test_other_patent_types_are_rejected(self) -> None:
+        with self.assertRaisesRegex(ValueError, "仅支持发明"):
+            build_plan("1. 一种装置。", patent_type="utility_model")
+        findings = validate_plan({"patent_type": "design", "figures": [{"fig": 1, "kind": "flowchart", "reason": "x", "covers": []}]})
+        self.assertIn("UNSUPPORTED_TYPE", {item.code for item in findings})
 
 
 if __name__ == "__main__":

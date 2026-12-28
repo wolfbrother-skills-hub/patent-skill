@@ -73,7 +73,7 @@ python tools/check_formula_plan.py -i outputs/case/formula_plan.yaml --eval
 python tools/distill_ref.py --ref <档案目录或档案id> --type invention --stage disclosure
 ```
 
-## 线稿规划（成文前必做）
+## 结构线稿规划（发明案按需）
 
 | 脚本 / 文档 | 作用 |
 |-------------|------|
@@ -85,21 +85,7 @@ python tools/distill_ref.py --ref <档案目录或档案id> --type invention --s
 python tools/image_gen.py --case-dir outputs/case
 ```
 
-## 外观线稿（必做）
-
-| 脚本 / 文档 | 作用 |
-|-------------|------|
-| **`prompts/design_lineart_assist.md`** | 不问用户；写 brief → 门禁 → 图生图或文生图 |
-| **`design_lineart_gate.py`** | 默认开；无源图则允许文生图；`--prepare-jobs` 写出 `lineart_assist/design_lineart_jobs.json` |
-| **`references/schemas/design_lineart_brief.schema.yaml`** | 描述合同 |
-
-```bash
-python tools/design_lineart_gate.py --case-dir outputs/case --prepare-jobs
-```
-
-生成的线稿默认入文。外观另将干净实拍一并写入 md 与 Word。CAD 不得 `use_in_disclosure: true`。
-
-## 实用新型结构线稿（必做）
+## 发明案装置结构线稿（按需）
 
 | 脚本 / 文档 | 作用 |
 |-------------|------|
@@ -109,7 +95,7 @@ python tools/design_lineart_gate.py --case-dir outputs/case --prepare-jobs
 | **`check_source_parts.py`** | 源材料门禁：未披露件号 / 幻觉 covers / uncertain 进权要 |
 | **`structure_lineart_compose.py`** | 读 compose YAML，写出 `parts/{视}_{id}.svg` 与相对引用的总 SVG |
 | **`structure_callout_overlay.py`** | 读取锚点后以 SVG 叠标；默认按原图墨线把序号推出实体/内腔、把引线终点吸到墨线；有 `base_svg_path` 时注入拼装图；叠标后扩大画布留白 |
-| **`references/schemas/structure_lineart_brief.schema.yaml`** | 描述合同（与外观分文件） |
+| **`references/schemas/structure_lineart_brief.schema.yaml`** | 描述合同 |
 | **`references/schemas/structure_lineart_compose.schema.yaml`** | 按件槽位 / crop / 单件图合同 |
 | **`references/schemas/structure_callout_anchors.schema.yaml`** | 锚点持久化合同（`anchor` + `label` + 置信度；可选 `base_svg_path`） |
 

@@ -1,11 +1,11 @@
 # StructureSchema 填写（图 / 原文 → 结构事实）
 
 **合同**：`references/schemas/structure.schema.yaml`  
-**附图选用**：`references/schemas/figure_plan.schema.yaml`（必做）
+**附图选用**：需要附图时使用 `references/schemas/figure_plan.schema.yaml`
 
 ## 何时 Read
 
-交底类型为**实用新型**，或发明案中需写清装置结构。
+仅在发明案需要写清装置结构时使用。
 
 ## 落盘目录
 
@@ -33,8 +33,8 @@
    - 可选：关键 `relations[].seen_in` 列出能看见该连接的 `fig` 号  
    - **入文只选合格 `lineart`**；`cad` / 实拍只打分，禁止当线稿入文  
    - 仅 `use_in_disclosure: true` 分配连续 `fig`（1…N）  
-   - `theme_summary` 写当前结构主题；`patent_type: utility_model`；`mode: disclosure`  
-5. **结构线稿（必做）**：**`Read`** `prompts/image_gen.md`，再 **`Read`** `prompts/structure_lineart_assist.md`（轮廓后必 **`Read`** `structure_lineart_compose.md`）。不问用户。先 `image_gen.py` 看 `mode`：已有合格线稿则入文、不再生成整张；否则按 `image_gen.md` 出图（用户已指定外部生图则按 `image_gen_ext.md`）。按 `parts` 写出子 SVG 再拼总图，再 overlay 件号；叠标后须读图按名称核对引出线（改锚点 YAML 重叠标，最多 2 轮）。禁止自创件号。勿与外观 `design_lineart_*` 混用。仅 `PATENT_SKILL_SKIP_LINEART=1` 或用户明确不要线稿才跳过。  
+   - `theme_summary` 写当前结构主题；`patent_type: invention`；`mode: disclosure`
+5. **结构线稿（有结构附图时）**：**`Read`** `prompts/image_gen.md`，再 **`Read`** `prompts/structure_lineart_assist.md`（轮廓后必 **`Read`** `structure_lineart_compose.md`）。先 `image_gen.py` 看 `mode`：已有合格线稿则入文、不再生成整张；否则按 `image_gen.md` 出图（用户已指定外部生图则按 `image_gen_ext.md`）。按 `parts` 写出子 SVG 再拼总图，再 overlay 件号；叠标后须读图按名称核对引出线（改锚点 YAML 重叠标，最多 2 轮）。禁止自创件号。纯方法发明或无需结构图的发明不启用此流程。
 6. `uncertain` 不得写成确定保护点；跨图对不上的写入 `uncertain`
 7. **禁止生成未披露部件**：`parts` 只收源图 / 原文能指认的件。看不清、材料没有的进 `uncertain`，**不要**写入第五章欲保护点，也不要编进权要式句子。成文前跑门禁：
 

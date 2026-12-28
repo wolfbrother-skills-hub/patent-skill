@@ -16,8 +16,6 @@ from validate_docket import load_docket, validate_docket
 
 _TYPE = {
     "invention": "发明",
-    "utility_model": "实用新型",
-    "design": "外观设计",
 }
 _MODE = {
     "from_zero": "从零开写",

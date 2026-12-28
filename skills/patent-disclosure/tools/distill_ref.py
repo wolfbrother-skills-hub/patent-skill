@@ -27,7 +27,7 @@ from stdio_utf8 import ensure_utf8_stdio
 
 ENV_OUTPUT_DIR = "PATENT_DISTILL_OUTPUT_DIR"
 STAGES = ("disclosure", "application")
-TYPES = ("invention", "utility_model", "design")
+TYPES = ("invention",)
 APPLY_KEYS = {
     "disclosure": ("when_writing_disclosure",),
     "application": ("when_writing_claims", "when_writing_spec"),
@@ -172,9 +172,6 @@ def inspect_case(case_dir: Path, *, patent_type: str, stage: str) -> dict[str, A
         return row
     if strategy.get("enabled") is not True:
         row.update(verdict="skip", reason="该档未启用思路")
-        return row
-    if stage == "application" and patent_type == "design":
-        row.update(verdict="skip", reason="外观申请不写权要")
         return row
     strength = row["strength"]
     if strength == "observe":

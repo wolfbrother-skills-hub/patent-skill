@@ -1,14 +1,14 @@
-# 实用新型结构线稿（成文前必做）
+# 发明专利结构线稿（按需）
 
 **公共合同先读**：`prompts/image_gen.md`（线稿只有两条路；CAD 不得当线稿、不得入文）。用户已指定外部生图则再读 `prompts/image_gen_ext.md`。  
 **本文件合同**：`references/schemas/structure_lineart_brief.schema.yaml`  
 **按件拼装（轮廓之后）**：`prompts/structure_lineart_compose.md`  
 **前置**：已有或本轮将写出的 `structure_schema.yaml` + `figure_plan.yaml`（见 `fill_structure_schema.md`）  
-**与外观分流**：外观用 `design_lineart_assist.md`；禁止混用。
+本流程仅用于发明专利中确需展示的装置结构。
 
 ## 开关
 
-- **默认开启**。不问用户。仅当用户**已经明确说不要线稿**，或 `PATENT_SKILL_SKIP_LINEART=1`，才整段跳过。  
+- 仅在发明交底需要结构附图时启用；`PATENT_SKILL_SKIP_LINEART=1` 可跳过。
 - **禁止**把 CAD / STEP 投影、实拍当成线稿入文。CAD 只当普通材料打分，分数够才可能作图生图参考。
 
 ## 步骤
@@ -120,4 +120,3 @@ python skills/patent-disclosure/tools/structure_callout_overlay.py \
 - [ ] `structure_callout_anchors.yaml` 已落盘且含 `base_svg_path`；已 Read 叠标后的图；件号与部件名称一一对应；序号在结构外、引线末端在墨线上；校正只改 YAML 重叠标
 - [ ] `uncertain` 件未画死序号、未用 crop/image 冒充已绘结构  
 - [ ] 优先 overlay；未自创件号或子件号；轮廓层未画剖切箭头 / 中心线 / 件号  
-- [ ] 未误用 `design_lineart_*`  

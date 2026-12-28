@@ -118,6 +118,8 @@ def suggest_figures(
     patent_type: str = "invention",
     disclosure_plan: dict[str, Any] | None = None,
 ) -> list[dict[str, Any]]:
+    if patent_type != "invention":
+        raise ValueError("仅支持发明专利附图规划")
     text = claims_text or ""
     hits: list[dict[str, Any]] = []
     seen: set[str] = set()
@@ -173,7 +175,7 @@ def suggest_figures(
     extra = [item for item in hits if item["kind"] not in disclosed_kinds]
     merged = list(disclosed)
     for item in extra:
-        if item["kind"] not in RENDERABLE and patent_type == "utility_model":
+        if item["kind"] not in RENDERABLE:
             item = dict(item)
             item["source"] = "pending"
         merged.append(item)
@@ -195,6 +197,8 @@ def suggest_figures(
 
 def validate_plan(plan: dict[str, Any]) -> list[Finding]:
     findings: list[Finding] = []
+    if plan.get("patent_type", "invention") != "invention":
+        findings.append(Finding("ERROR", "UNSUPPORTED_TYPE", "仅支持发明专利附图规划。"))
     figs = [item for item in (plan.get("figures") or []) if isinstance(item, dict)]
     if not figs:
         findings.append(Finding("ERROR", "EMPTY_PLAN", "figure_plan.figures 为空。"))
@@ -249,7 +253,7 @@ def main() -> int:
     ensure_utf8_stdio()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--claims", type=Path)
-    parser.add_argument("--type", dest="patent_type", default="invention")
+    parser.add_argument("--type", dest="patent_type", default="invention", choices=("invention",))
     parser.add_argument("--disclosure-plan", type=Path)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--plan", type=Path, help="已有申请 figure_plan，配合 --check")

@@ -66,7 +66,7 @@ def validate_family(plan: dict[str, Any]) -> list[str]:
         if existing and role != "core":
             errors.append(f"{nid} 只有核心可以标 existing")
         if _text(node.get("patent_type")) not in TYPES:
-            errors.append(f"{nid} patent_type 须 invention|utility_model|design")
+            errors.append(f"{nid} patent_type 须 invention")
         if not _text(node.get("title")):
             errors.append(f"{nid} 缺 title")
         necessary = _text(node.get("necessary_features"))

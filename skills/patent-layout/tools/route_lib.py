@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 ROLES = ("core", "satellite")
-TYPES = ("invention", "utility_model", "design")
+TYPES = ("invention",)
 N_CLASS = ("improve", "alternative", "scenario", "chain")
 N_CLASS_ZH = {"improve": "改进", "alternative": "替代实现", "scenario": "场景", "chain": "上下游"}
 N_CLASS_HINT = {

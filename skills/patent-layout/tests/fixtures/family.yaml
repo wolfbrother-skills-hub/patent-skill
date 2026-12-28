@@ -49,11 +49,11 @@ nodes:
   - id: P1
     role: satellite
     n_class: improve
-    patent_type: utility_model
-    title: CN209364654U
-    necessary_features: 与核心同日的实用新型：电机总成加减速器总成，齿圈摩擦打滑限矩，可开轴孔走线。
-    distinct_from_core: 实用新型结构件，授权快；核心是发明权要。
-    why: 演示：同主题实用新型可单独实施、先拿证书。
+    patent_type: invention
+    title: 电机与减速器的装配方法
+    necessary_features: 电机总成与减速器总成的定位、预紧和装配步骤。
+    distinct_from_core: 聚焦装配工艺；核心聚焦关节限矩结构。
+    why: 演示：装配工艺可单独实施和验证。
     matrix_density: sparse
     material_ok: true
     batch: now
@@ -96,20 +96,20 @@ nodes:
   - id: P5
     role: satellite
     n_class: scenario
-    patent_type: design
-    title: CN305397088S
-    necessary_features: 四足机器人的整体外形。
-    distinct_from_core: 只保护外观，不涉及关节结构。
-    why: 演示：外观等定型后再写。
+    patent_type: invention
+    title: 四足机器人关节协同控制方法
+    necessary_features: 多关节运动反馈和冲击状态下的协调控制步骤。
+    distinct_from_core: 聚焦控制流程，不限定核心的限矩结构。
+    why: 演示：控制策略形成验证材料后再写。
     matrix_density: unchecked
     material_ok: true
     batch: next
-    trigger: 外观定型后、公开展示前
+    trigger: 控制策略完成技术验证后
   - id: P6
     role: satellite
     n_class: chain
-    patent_type: utility_model
-    title: CN210437291U
+    patent_type: invention
+    title: 腿部动力单元散热控制方法
     necessary_features: 大腿与小腿回转动力单元之间设第一散热风扇，对内部小腿电机散热。
     distinct_from_core: 散热风道，不是限矩结构本身。
     why: 演示：散热公开方案已较多，先放下。
@@ -120,8 +120,8 @@ nodes:
   - id: P7
     role: satellite
     n_class: scenario
-    patent_type: utility_model
-    title: CN220662257U
+    patent_type: invention
+    title: 机身动力单元热管理方法
     necessary_features: 机身导热固定座贴合第一动力单元，内置风机，出风口开在第二动力单元侧部。
     distinct_from_core: 机身散热安装形态，不改关节限矩。
     why: 演示：与核心关节交底材料不够直接相关。
