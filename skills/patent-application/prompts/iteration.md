@@ -20,7 +20,7 @@
 1. 在该案申请文件目录中修改本轮涉及的 Markdown / YAML / 图，不创建日期子目录；修改前核对 Git 状态，保留用户已有改动。
 2. 对未涉及的文件保持原样；由 Git 记录修订前后的版本。
 3. 动过附图则重跑 `render_invention_figures.py`；动过权要则重跑 `audit_claims.py`；交付前跑 `check_support.py`。
-4. `emit_application_docx.py` 出本目录 Word。
+4. `emit_application_docx.py` 出本目录 Word，并运行 `audit_application_format.py` 与 `audit_application_pages.py`；涉及任一材料的改动均核对四份 Word 的最终页数。
 5. 按 `issues.md` 写本目录 `问题清单.md`，对话末尾提醒。
 6. 追加修订记录：
 

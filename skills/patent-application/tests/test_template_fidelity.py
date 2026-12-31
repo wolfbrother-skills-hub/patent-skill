@@ -16,6 +16,7 @@ sys.path.insert(0, str(PKG / "tools"))
 from emit_application_docx import emit_one
 from audit_application_depth import audit
 from audit_application_format import check as check_format
+from audit_application_pages import check_abstract_structure, check_counts, word_page_counts
 
 
 class TemplateFidelityTests(unittest.TestCase):
@@ -37,6 +38,25 @@ class TemplateFidelityTests(unittest.TestCase):
                     "说明书附图.docx": "说  明  书  附  图",
                 }[template.name]
                 self.assertEqual(doc.sections[0].header.paragraphs[0].text, expected_header)
+                self.assertNotIn("P2610267", doc.sections[0].footer.paragraphs[0].text)
+                self.assertNotIn("P2610268", doc.sections[0].footer.paragraphs[0].text)
+
+    @unittest.skipUnless(sys.platform == "win32", "Microsoft Word is required")
+    def test_all_templates_open_in_word(self):
+        try:
+            import win32com.client
+        except ImportError:
+            self.skipTest("pywin32 is unavailable")
+        word = win32com.client.DispatchEx("Word.Application")
+        word.Visible = False
+        word.DisplayAlerts = 0
+        try:
+            for template in (PKG / "templates").glob("*/*.docx"):
+                with self.subTest(template=str(template)):
+                    document = word.Documents.Open(str(template), ReadOnly=True, AddToRecentFiles=False)
+                    document.Close(SaveChanges=False)
+        finally:
+            word.Quit()
 
     def test_emitter_preserves_selected_page_and_paragraph_format(self):
         profile = "caict-20261218-kaiti"
@@ -84,6 +104,55 @@ class TemplateFidelityTests(unittest.TestCase):
             errors, metrics = check_format(root)
             self.assertEqual(errors, [])
             self.assertEqual(len(metrics), 4)
+            self.assertEqual(check_abstract_structure(root / "说明书摘要.docx"), [])
+
+    def test_application_page_limits(self):
+        expected = {"说明书摘要": 2, "权利要求书": 4, "说明书": 27, "说明书附图": 5}
+        self.assertEqual(check_counts(expected), [])
+        expected["说明书"] = 24
+        self.assertTrue(any("说明书: 24 pages" in item for item in check_counts(expected)))
+
+    def test_abstract_requires_the_designated_numbered_figure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "说明书摘要.md").write_text(
+                "# 说明书摘要\n\n本发明提供一种方法。\n\n摘要附图指定图2。\n",
+                encoding="utf-8",
+            )
+            (root / "figures").mkdir()
+            Image.new("RGB", (800, 600), "white").save(root / "figures" / "摘要附图.png")
+            with self.assertRaises(FileNotFoundError):
+                emit_one(root / "说明书摘要.md")
+            self.assertFalse((root / "说明书摘要.docx").exists())
+
+    @unittest.skipUnless(sys.platform == "win32", "Microsoft Word page layout requires Windows")
+    def test_abstract_renders_text_and_figure_on_two_pages(self):
+        try:
+            import win32com.client
+        except ImportError:
+            self.skipTest("pywin32 is unavailable")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "说明书摘要.md").write_text(
+                "# 说明书摘要\n\n本发明提供一种智能体状态更新方法。\n\n摘要附图指定图1。\n",
+                encoding="utf-8",
+            )
+            (root / "figures").mkdir()
+            Image.new("RGB", (800, 600), "white").save(root / "figures" / "图1.png")
+            Image.new("RGB", (800, 600), "black").save(root / "figures" / "摘要附图.png")
+            output = emit_one(root / "说明书摘要.md")
+            for stem, text in {
+                "权利要求书": "1. 一种方法，其特征在于接收请求。\n",
+                "说明书": "# 说明书\n\n## 一种方法\n\n### 技术领域\n\n本发明涉及数据处理。\n",
+                "说明书附图": "# 说明书附图\n\n![图1](figures/图1.png)\n\n图1 示例图\n",
+            }.items():
+                (root / f"{stem}.md").write_text(text, encoding="utf-8")
+                emit_one(root / f"{stem}.md")
+            with ZipFile(output) as package:
+                self.assertEqual(package.read("word/media/image1.png"), (root / "figures" / "图1.png").read_bytes())
+            counts, placement = word_page_counts(root)
+            self.assertEqual(counts["说明书摘要"], 2)
+            self.assertEqual(placement, {"text": 1, "marker": 2, "figure": 2})
 
     def test_short_outline_triggers_depth_review(self):
         with tempfile.TemporaryDirectory() as tmp:

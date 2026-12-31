@@ -91,6 +91,17 @@ def _append_image(doc: Document, donor, path: Path):
     return p
 
 
+def _abstract_figure_path(base: Path, number: str) -> Path:
+    candidates = (
+        base / "figures" / f"图{number}.png",
+        base / f"图{number}.png",
+    )
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    raise FileNotFoundError(f"missing abstract figure: {', '.join(str(p) for p in candidates)}")
+
+
 def _table(doc: Document, rows: list[list[str]], donor):
     if not rows:
         return
@@ -144,6 +155,7 @@ def _fill_staged(staged: Path, markdown: Path, output: Path, kind: str):
     _empty_body(doc)
     lines = markdown.read_text(encoding="utf-8").splitlines()
     base = markdown.parent
+    abstract_figure_written = False
     i = 0
     while i < len(lines):
         line = lines[i].strip()
@@ -189,9 +201,15 @@ def _fill_staged(staged: Path, markdown: Path, output: Path, kind: str):
         if kind == "说明书摘要":
             if heading:
                 continue
-            if "摘要附图" in line or line.startswith("指定图"):
-                number = re.search(r"图\s*(\d+)", line)
-                _paragraph(doc, donors["ABSTRACT_FIGURE"], f"指定图{number.group(1) if number else '1'}")
+            if line.startswith("摘要附图") or line.startswith("指定图"):
+                number = re.fullmatch(r"(?:摘要附图指定图|指定图)\s*(\d+)[。.]?", line)
+                if number is None or abstract_figure_written:
+                    raise ValueError(f"invalid or repeated abstract figure designation: {line}")
+                figure_number = number.group(1)
+                doc.add_page_break()
+                _paragraph(doc, donors["ABSTRACT_FIGURE"], f"指定图{figure_number}")
+                _append_image(doc, donors["ABSTRACT_FIGURE"], _abstract_figure_path(base, figure_number))
+                abstract_figure_written = True
             else:
                 _paragraph(doc, donors["ABSTRACT_BODY"], line)
             continue

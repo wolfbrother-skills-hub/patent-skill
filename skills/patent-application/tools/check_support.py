@@ -204,10 +204,14 @@ def audit_dir(root: Path) -> list[Finding]:
             findings.append(
                 Finding("WARNING", "ABSTRACT_PROMO", "摘要含宣传性措辞。")
             )
-        if "摘要附图" not in abstract_path.read_text(encoding="utf-8") and not (
-            root / "figures" / "摘要附图.png"
-        ).is_file():
-            findings.append(Finding("WARNING", "NO_ABSTRACT_FIG", "未找到摘要附图.png。"))
+        designation = re.search(r"(?m)^(?:摘要附图指定图|指定图)\s*(\d+)[。.]?\s*$", abstract_path.read_text(encoding="utf-8"))
+        if designation is None:
+            findings.append(Finding("ERROR", "NO_ABSTRACT_FIG", "摘要缺少有效的“摘要附图指定图N”标记。"))
+        elif not any(path.is_file() for path in (
+            root / "figures" / f"图{designation.group(1)}.png",
+            root / f"图{designation.group(1)}.png",
+        )):
+            findings.append(Finding("ERROR", "NO_ABSTRACT_FIG", f"摘要指定图{designation.group(1)}，但未找到可嵌入的 PNG。"))
     else:
         findings.append(Finding("WARNING", "NO_ABSTRACT", "未找到说明书摘要.md。"))
 

@@ -18,6 +18,7 @@
 - [ ] 已出四件 Word 与 `figures/图N.png`（或问题清单已记 PNG 失败）
 - [ ] 四份 Word 均由同一 `templates/` 配置复制后填写；检查 A4 页面、正文 14 磅、标题 16 磅、字体、黑色、1.5 倍行距、图像居中和图外图注与所选参考稿一致。Word 中不残留 `{{...}}` 占位符
 - [ ] `audit_application_format.py` 对所选模板配置返回 `APPLICATION_FORMAT: ok=1`；若手工修改 Word，须再次运行或逐项复核
+- [ ] `audit_application_pages.py` 返回 `APPLICATION_PAGES: ok=1`：摘要正文与真实嵌图各占 1 页、权要 4 页、说明书 25–35 页、说明书附图 3–5 页；改动后已重跑，未用空话或字体缩放凑页数
 - [ ] **行内公式分隔符**：`emit_application_docx.py` 若打印 **`DOCX: ok=0 reason=latex_delim`**（stderr 另有 **`LATEX_DELIM: hits=`** 与 `LATEX_DELIM_FILE:`），说明该文件把行内公式写成了普通括号（如 `(M_{\mathrm{total}})`）。**该文件 Word 未写出**。须改成 `\(…\)` 后重跑脚本，不得交付坏公式 Word；确无法改则记问题清单
 - [ ] 交底里的多行对照/参数表已作为说明书「表N」保留，未收成段落
 - [ ] 发明分案若写了 `分案核对稿.md`：已跑 `emit_divisional_html.py` 且见到 `DIVISIONAL_HTML`；未打开或改 HTML

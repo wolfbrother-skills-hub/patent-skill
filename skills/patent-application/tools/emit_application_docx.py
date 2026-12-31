@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """复制交付版排版模板，再将申请文件 Markdown 写入对应 Word。
 
-默认转换：权利要求书.md、说明书.md、说明书摘要.md、说明书附图.md（若存在）。
+默认转换：权利要求书.md、说明书.md、说明书摘要.md、说明书附图.md；缺少任一项则返回失败。
 
 用法：
   python tools/emit_application_docx.py --dir outputs/patent-application/{案}
@@ -84,6 +84,8 @@ def main(argv: list[str] | None = None) -> int:
     for stem in DEFAULT_STEMS:
         md = root / f"{stem}.md"
         if not md.is_file():
+            print(f"DOCX: ok=0 path={md} reason=missing_markdown")
+            fail += 1
             continue
         try:
             dest = emit_one(md, prefer_omml=True, template_profile=args.template_profile)

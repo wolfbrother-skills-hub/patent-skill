@@ -39,19 +39,23 @@ def clear_body(doc):
 
 def write_template(source_path: Path, dest: Path, parts: list[tuple[int, str]], section_number: int):
     source = Document(source_path)
-    doc = Document(source_path)
+    doc = Document()
     body = clear_body(doc)
     sect = body.sectPr
-    if sect is not None:
-        body.replace(sect, deepcopy(source.sections[section_number]._sectPr))
-    sect = body.sectPr
+    sample = source.sections[section_number]
+    page = doc.sections[0]
+    for attr in ("page_width", "page_height", "top_margin", "bottom_margin", "left_margin", "right_margin", "header_distance", "footer_distance"):
+        setattr(page, attr, getattr(sample, attr))
+    header = page.header.paragraphs[0]._p
+    original_header = sample.header.paragraphs[0]._p
+    header.getparent().replace(header, deepcopy(original_header))
+    footer = page.footer.paragraphs[0]
+    footer.alignment = 2  # right-aligned page number; no source case identifier
+    field = OxmlElement("w:fldSimple")
+    field.set(qn("w:instr"), "PAGE")
+    footer._p.append(field)
     for index, marker in parts:
         body.insert(len(body) - (1 if sect is not None else 0), donor(source, index, marker))
-    referenced = {x.get(qn("r:id")) for x in sect.iter() if x.tag in {qn("w:headerReference"), qn("w:footerReference")}} if sect is not None else set()
-    for rel_id, rel in list(doc.part.rels.items()):
-        suffix = rel.reltype.rsplit("/", 1)[-1]
-        if suffix in {"image", "oleObject", "customXml", "footnotes", "endnotes"} or (suffix in {"header", "footer"} and rel_id not in referenced):
-            doc.part.drop_rel(rel_id)
     props = doc.core_properties
     props.title = ""
     props.subject = ""
