@@ -18,7 +18,7 @@
 <tr><td nowrap width="1%"><strong>权利要求</strong></td><td>从属按层展开并与实施例对照</td></tr>
 <tr><td nowrap width="1%"><strong>附图图型</strong></td><td>按权要选定剖视/爆炸/流程/框图/多状态，写入产出 <code>figures/figure_plan.yaml</code></td></tr>
 <tr><td nowrap width="1%"><strong>问题清单</strong></td><td>内容争议写入问题清单，不阻塞主文件；交付末尾提醒</td></tr>
-<tr><td nowrap width="1%"><strong>迭代</strong></td><td>已有产出上改稿则另存新时间戳目录</td></tr>
+<tr><td nowrap width="1%"><strong>迭代</strong></td><td>在同一申请文件目录更新，由 Git 跟踪版本</td></tr>
 <tr><td nowrap width="1%"><strong>蒸馏参考</strong></td><td>点名蒸馏档，或说「参考某几份专利的写法」时，读取文风与权要切法辅助撰写；和本案不合的条目跳过，交付时说明用了哪些</td></tr>
 <tr><td nowrap width="1%"><strong>分案核对页</strong></td><td>写完 <code>分案核对稿.md</code> 后出单文件 HTML，给人看切开过程与特征落点。写作仍读 Markdown；四件套与问题清单不另出 HTML</td></tr>
 </tbody>

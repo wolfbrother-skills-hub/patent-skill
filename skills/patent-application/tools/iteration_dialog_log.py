@@ -3,13 +3,11 @@
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 DEFAULT_LOG = "申请文件修订对话记录.md"
-CASE_TS = re.compile(r"^(.+)_(\d{14})$")
 
 FILE_HEADER = """# 申请文件修订对话记录
 
@@ -30,7 +28,7 @@ def _append(log_path: Path, entry: str) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--case-dir", type=Path, required=True, help="本轮新产出目录")
+    parser.add_argument("--case-dir", type=Path, required=True, help="该案申请文件目录")
     parser.add_argument("--kind", choices=("merge", "correct"), required=True)
     parser.add_argument("--user", default="")
     parser.add_argument("--summary", default="")
@@ -77,11 +75,6 @@ def main() -> int:
     _append(log_path, entry)
     print(f"LOG_FILE={log_path}")
 
-    match = CASE_TS.match(case_dir.name)
-    if match:
-        rolling = case_dir.parent / f"{match.group(1)}_申请文件修订对话记录.md"
-        _append(rolling, entry)
-        print(f"LOG_FILE={rolling}")
     return 0
 
 

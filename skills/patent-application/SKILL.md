@@ -1,6 +1,6 @@
 ---
 name: patent-application
-description: "申请文件：把已有交底写成权利要求书、说明书、摘要与说明书附图；规划发明母案与分案并核对原始披露。四件套须指定交底目录。内容争议写入问题清单，交付后请确认须摘要清单。已有产出上改稿则另存新时间戳目录。须显式触发。"
+description: "申请文件：把已有交底写成权利要求书、说明书、摘要与说明书附图；规划发明母案与分案并核对原始披露。四件套须指定交底目录。内容争议写入问题清单，交付后请确认须摘要清单。申请文件直接放在案件目录，修订由 Git 跟踪。须显式触发。"
 user-invocable: false
 ---
 
@@ -23,7 +23,7 @@ user-invocable: false
 ## 步骤
 
 1. **`Read`** `prompts/guardrails.md` → `intake.md`。发明分案按 `divisional.md` 决定本轮交付。只交规划或核对稿时：写完 `分案核对稿.md` 后跑 `emit_divisional_html.py --dir <产出目录>`，见到 `DIVISIONAL_HTML` 再结束。Agent 不读、不回写 HTML。只写交底时转发明交底流程。
-2. 已有申请产出上改稿（未要求整案重写）：**`Read`** `iteration_context.md`；若为发明分案，按 `divisional.md` 核对本轮改动，支持不足时仅交核对稿并出 HTML。材料支持改动时按 `iteration.md` 另存新稿（有蒸馏参考同样先按 `distill_ref.md` 读取），到此结束
+2. 已有申请产出上改稿（未要求整案重写）：**`Read`** `iteration_context.md`；若为发明分案，按 `divisional.md` 核对本轮改动，支持不足时仅交核对稿并出 HTML。材料支持改动时按 `iteration.md` 更新同一目录（有蒸馏参考同样先按 `distill_ref.md` 读取），到此结束
 3. 跑 `tools/material_gate.py --case-dir <交底目录>`；退出码 2 则停。若选中 DOCX，先用本包 `tools/extract_disclosure_docx.py --input <交底DOCX> --output-dir <申请产出目录>/交底导入` 提取 UTF-8 过程稿；交底中的 Word 原生线框图会提取为可读的节点结构，旧版嵌入图片会另存，再读取过程稿。有蒸馏参考则接着 **`Read`** `prompts/distill_ref.md`，跑 `tools/distill_ref.py` 并逐条适配
 4. **`Read`** `references/application_depth_guide.md`，建立技术事实台账和权项支撑矩阵；不得只把交底的六步流程压缩重排。`claim_strategy.md` → `claims_builder.md` → `figure_plan.md` → `figures.md` → `specification_builder.md` → `numeral_register.md` → `consistency.md`。
 5. 跑 `tools/audit_application_depth.py --dir <产出目录>`。低于披露深度门槛则继续从交底、代码、设计及可复核的技术事实展开；合理短案须有具体的 `application_depth_exception.md`。再按 `templates/README.md` 选择一套模板，调用 `tools/emit_application_docx.py --dir <产出目录>`：脚本逐件先复制模板，再写标题、正文、表和图。随后跑 `tools/audit_application_format.py --dir <产出目录>`，核验所选模板版式、Word 可打开及图像嵌入。
@@ -32,7 +32,7 @@ user-invocable: false
 整仓路径：`python skills/patent-application/tools/…`。
 
 ```bash
-python skills/patent-application/tools/emit_divisional_html.py --dir outputs/patent-application/{案件标识}_{时间戳}
+python skills/patent-application/tools/emit_divisional_html.py --dir outputs/patent-application/{案件标识}
 ```
 
 ## 护栏
@@ -43,7 +43,7 @@ python skills/patent-application/tools/emit_divisional_html.py --dir outputs/pat
 
 ## 产出物
 
-`outputs/patent-application/{案件标识}_{时间戳}/`：发明申请四件套（Markdown + Word + 黑白图）+ 旁路 `问题清单.md`。对话末块标题 **交付后请确认**。
+`outputs/patent-application/{案件标识}/`（已有项目可直接使用该案的 `申请文件/`）：发明申请四件套（Markdown + Word + 黑白图）+ 旁路 `问题清单.md`。直接放在该目录，不创建日期子目录；修订由 Git 跟踪。对话末块标题 **交付后请确认**。
 
 说明书内容量和可实施细节应达到 `references/application_depth_guide.md` 的交付门槛；`audit_claims.py` 和 `check_support.py` 的结构通过不能替代该门槛。
 

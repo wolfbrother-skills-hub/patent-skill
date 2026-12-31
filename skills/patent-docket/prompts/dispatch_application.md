@@ -11,7 +11,7 @@
 | 本包 phase | 申请侧 |
 |------------|--------|
 | `bootstrap_application` | 全套四件套（对方 intake → 门禁 → 成稿 → 问题清单） |
-| `dispatch_application` | 已有申请产出则走对方 **迭代**（新时间戳目录）；用户要求整案按新交底重出则按对方 SKILL 重跑成稿，仍另存 |
+| `dispatch_application` | 已有申请产出则走对方 **迭代**，直接更新该案申请文件目录；用户要求整案按新交底重出则按对方 SKILL 重跑成稿，仍由 Git 跟踪版本 |
 
 本轮 `application_fix` 的 issue id 一并交给申请手。`disclosure_fix` 刚完成时，申请手必须以**新交底路径**为准，不要沿用旧交底摘要。
 

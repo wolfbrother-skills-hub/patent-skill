@@ -34,7 +34,7 @@
 - 交底 mermaid 彩色 PNG 只当结构来源，不得当作说明书附图
 - 读 `references/application_depth_guide.md` 并跑 `audit_application_depth.py`；说明书不能只是交底流程的改写摘要。低于触发线时补足有来源的具体实施细节，或写充分的短案说明，不靠空话凑页数
 - Word 四件套必须先分别复制 `templates/` 中同一配置的 DOCX，再写入内容。图居中、无彩色填充，图号在图外；参照 `templates/README.md`。不要把不同来源的宋体、楷体版式混用
-- 已有申请产出上改稿：新时间戳目录，不覆盖旧目录
+- 已有申请产出上改稿：在该案申请文件目录更新，修改前核对 Git 状态，由 Git 保留版本
 
 ## 禁止
 

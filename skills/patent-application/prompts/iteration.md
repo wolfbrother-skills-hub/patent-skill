@@ -15,10 +15,10 @@
 
 ## 落盘
 
-以用户指出的上一版目录为基准（`outputs/patent-application/{案件}_{旧时间戳}/`）。
+以该案现有申请文件目录为基准（默认 `outputs/patent-application/{案件标识}/`；已有项目可用该案的 `申请文件/`）。
 
-1. 新建 **`outputs/patent-application/{案件标识}_{YYYYMMDDHHmmss}/`**，不要覆盖旧目录。
-2. 拷贝需保留的 Markdown / YAML / 图，再改本轮涉及的文件。
+1. 在该案申请文件目录中修改本轮涉及的 Markdown / YAML / 图，不创建日期子目录；修改前核对 Git 状态，保留用户已有改动。
+2. 对未涉及的文件保持原样；由 Git 记录修订前后的版本。
 3. 动过附图则重跑 `render_invention_figures.py`；动过权要则重跑 `audit_claims.py`；交付前跑 `check_support.py`。
 4. `emit_application_docx.py` 出本目录 Word。
 5. 按 `issues.md` 写本目录 `问题清单.md`，对话末尾提醒。
@@ -26,14 +26,14 @@
 
 ```bash
 python skills/patent-application/tools/iteration_dialog_log.py \
-  --case-dir <新产出目录> \
+  --case-dir <申请文件目录> \
   --kind merge \
   --user "{用户说明摘要}" \
   --summary "{摘要摘录}" \
   --artifacts "权利要求书.md,说明书.md,说明书摘要.md"
 ```
 
-`--kind` 纠正用 `correct`。日志文件名默认 `申请文件修订对话记录.md`（写在**新产出目录**；同一案件多轮则同时向**上一版所在父目录**下 `{案件标识}_申请文件修订对话记录.md` 追加一份，脚本会处理）。
+`--kind` 纠正用 `correct`。日志文件名默认 `申请文件修订对话记录.md`，持续追加在同一申请文件目录，由 Git 跟踪历史。
 
 ## 对话
 
