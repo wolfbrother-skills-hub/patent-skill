@@ -31,6 +31,9 @@ class EmitApplicationDocxDelimTests(unittest.TestCase):
             md.write_text("# 说明书\n\n" + r"记 \(M_{\mathrm{total}}\) 克。" + "\n", encoding="utf-8")
             out = emit_one(md)
             self.assertTrue(out.is_file())
+            from docx import Document
+
+            self.assertTrue(Document(out).paragraphs[0]._p.xpath('.//m:oMath'))
 
     def test_cli_skips_bad_file_keeps_good(self) -> None:
         import tempfile

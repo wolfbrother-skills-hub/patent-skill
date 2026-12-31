@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """扫 Markdown 里「普通括号包住 LaTeX」的行内公式（Word 不会当成公式）。
 
-``md_to_docx.py`` 只认 ``\\(...\\)`` / ``$...$``。写成 ``(M_{\\mathrm{total}})`` 会原样进正文。
+申请文件模板填充器只认 ``\\(...\\)`` / ``$...$``。写成 ``(M_{\\mathrm{total}})`` 会原样进正文。
 Markdown 预览常把 ``\\(`` 显示成 ``(``，写稿时不要据此删反斜杠。
 
 围栏代码块、行内 `` `...` ``，以及已用 ``\\(...\\)`` / ``$...$`` / ``$$...$$`` / ``\\[...\\]``
@@ -152,7 +152,7 @@ def format_hits_report(hits: list[BareParenHit]) -> str:
         lines.append(
             "行内公式须用 \\(...\\) 或 $...$，不要用普通括号包住 \\mathrm / \\, / _{ }。"
             " Markdown 预览里 \\( 看起来像 (，勿删反斜杠。"
-            " 改正后须重跑 emit_application_docx.py / md_to_docx.py，"
+            " 改正后须重跑 emit_application_docx.py，"
             " 禁止交付坏公式 Word。"
         )
         for h in hits[:20]:

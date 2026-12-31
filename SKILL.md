@@ -60,7 +60,7 @@ allowed-tools: Read, Write, Edit, Grep, Glob, WebSearch, Bash
 
 ## 通则
 
-- **工具归属**：正式发明交底书复制交底包内置的 DOCX 模板，并用 `fill_disclosure_template.py` 填写原有表格，默认生成 Word 原生黑白线框附图，再按交底包要求导出页面截图检查；旧 Markdown 转 Word 工具不用于交底成稿。线稿、CAD 和检索工具仍在交底包；解读填表用解读包 `prompts/fill_`*。布局把用户交底 Word 转 md 用布局包 `import_core_docx.py`，不要丢回交底包重写成文。
+- **工具归属**：正式发明交底书复制交底包内置的 DOCX 模板，并用 `fill_disclosure_template.py` 填写原有表格，默认生成 Word 原生黑白线框附图，再按交底包要求导出页面截图检查；旧 Markdown 转 Word 工具不用于交底成稿。申请文件包也须分别复制其四项 DOCX 模板后填写，并运行内容深度检查，不能以数千字的流程概要充作申请文件。线稿、CAD 和检索工具仍在交底包；解读填表用解读包 `prompts/fill_`*。布局把用户交底 Word 转 md 用布局包 `import_core_docx.py`，不要丢回交底包重写成文。
 - **脚本归属**：只用当前子技能自己的 `tools/`。同一能力已有本包副本时，跑本包这一份。
 - **可见浏览器协作**：需要人工核验检索页面、处理可见网页交互或让用户参与浏览器操作，且宿主已安装 `playwright-persistent-chrome` skill 时，先读取该 skill 的 `SKILL.md` 并按其浏览器流程执行。它提供 Node.js 浏览器交互；本仓 Python 爬虫、Mermaid 出图及 Python 单测仍使用 `requirements.txt` 中的 Python `playwright`，两者不共用运行时。
 - **本用户的院内检索偏好**：今后准备专利材料、需要核查现有技术时，优先使用 `patent-caict-tools` 的智慧芽专利数据库流程。Eureka AI 查新和 AI 交底书撰写只作补充；其中一项额度耗尽就跳过该项，两项均耗尽时院内网页服务只用数据库，交底与申请材料继续按本技能的本地写作流程完成。无需为每次数据库检索重新询问是否使用院内入口；登录和人工验证仍由用户在可见浏览器完成。

@@ -9,12 +9,15 @@
 - [ ] `audit_claims.py` 无 ERROR；第二条系统/装置独权不应再报 `NO_REFERENCE`；`SAID_ANTECEDENT` 警告已处理或已记问题清单
 - [ ] 件号/模块登记已跑；申请附图为黑白紧裁 PNG
 - [ ] `check_support.py` 无 ERROR；已写内部 `对照表.md`
+- [ ] 已读申请深度指引并跑 `audit_application_depth.py`；技术事实台账覆盖实体、接口、记录、主流程、并发、异常、实施例和技术效果。未达门槛的短案有具体原因及支撑依据，不能只写通用例外
 - [ ] 摘要 ≤300 字、无宣传语、摘要附图为主流程图
 - [ ] **非中文技术名词**：说明书首次为「中文全称（缩写）」（如中央处理器（CPU）），后文只用缩写；权要集内同样只在首次展开。沿用交底已立住形态。摘要与附图框内不强制展开。无英文全称、无同词多种写法
 - [ ] 背景优先 1 件最近对比写透（公布号 + 公开内容 + 针对本发明的缺口），无检索列表、无 URL、无「经检索」
 - [ ] 交底 `formula_plan.yaml` 若存在：说明书符号+式面+数值例与计划同义，权要只有文字关系
 - [ ] 点名图已判别入文或拒绝；未扫工程素材
-- [ ] 已出三件 Word 与 `figures/图N.png`（或问题清单已记 PNG 失败）
+- [ ] 已出四件 Word 与 `figures/图N.png`（或问题清单已记 PNG 失败）
+- [ ] 四份 Word 均由同一 `templates/` 配置复制后填写；检查 A4 页面、正文 14 磅、标题 16 磅、字体、黑色、1.5 倍行距、图像居中和图外图注与所选参考稿一致。Word 中不残留 `{{...}}` 占位符
+- [ ] `audit_application_format.py` 对所选模板配置返回 `APPLICATION_FORMAT: ok=1`；若手工修改 Word，须再次运行或逐项复核
 - [ ] **行内公式分隔符**：`emit_application_docx.py` 若打印 **`DOCX: ok=0 reason=latex_delim`**（stderr 另有 **`LATEX_DELIM: hits=`** 与 `LATEX_DELIM_FILE:`），说明该文件把行内公式写成了普通括号（如 `(M_{\mathrm{total}})`）。**该文件 Word 未写出**。须改成 `\(…\)` 后重跑脚本，不得交付坏公式 Word；确无法改则记问题清单
 - [ ] 交底里的多行对照/参数表已作为说明书「表N」保留，未收成段落
 - [ ] 发明分案若写了 `分案核对稿.md`：已跑 `emit_divisional_html.py` 且见到 `DIVISIONAL_HTML`；未打开或改 HTML

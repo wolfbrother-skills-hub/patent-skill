@@ -2,6 +2,8 @@
 
 交底提供技术方案事实与可实施方案。按申请书式写五部分。附图已按 `figures.md` 画出后再写「附图说明」，嵌入 `figures/图N.png`。
 
+先读 `references/application_depth_guide.md`。交底中六个步骤只是说明书骨架，必须结合数据记录、接口、状态转换、失败恢复、正常和异常实施例逐步展开。两份参考递交稿全文约 2.34 万与 2.86 万字；此前数千字的四件套只是概要，不能再当充分的申请文件。具体长度按技术事实决定，不重复正文凑页数。
+
 材料出处见 `references/disclosure_to_spec_map.md`。从属层与「第一种/第二种」实施例对齐，见 `claim_strategy.md`。
 
 发明分案先按 `divisional.md` 核实原始申请，并在「技术领域」前写原申请说明段落。
@@ -77,7 +79,7 @@ Markdown 里不要手写 `[0002]` 段号（客户端/排版会加）。结构按
 python skills/patent-application/tools/emit_application_docx.py --dir <产出目录>
 ```
 
-公式尽量 OMML；失败记问题清单，仍出 Word。
+Word 生成改用 `templates/` 里的已拆分 DOCX 模板：先复制对应文件，再按模板段落格式填内容。默认楷体版；需匹配另一份参考稿时使用 `--template-profile caict-20261218-songti`。模板的页面、字体、字号、标题和图注样式见 `templates/README.md`。公式如需 OMML 而模板填充器未能保留，须在问题清单标出并修复 Word，不能把原始 LaTeX 当定稿。
 
 **行内公式必须写 `\(…\)`**（或全文统一 `$…$`），**禁止**用普通括号包 LaTeX（`(M_{\mathrm{total}})` 在 Word 里是纯文本，常带拼写红线）。Markdown 预览把 `\(` 显示成 `(`，勿据此删反斜杠。`emit_application_docx.py` 遇命中会对该文件打印 **`DOCX: ok=0 reason=latex_delim`** 并**跳过写出**；须改分隔符后再重跑。定稿前可单独跑：
 

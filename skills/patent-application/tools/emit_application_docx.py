@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""把申请文件目录中的 Markdown 转为 Word。只用本包 md_to_docx 副本。
+"""复制交付版排版模板，再将申请文件 Markdown 写入对应 Word。
 
 默认转换：权利要求书.md、说明书.md、说明书摘要.md、说明书附图.md（若存在）。
 
@@ -16,10 +16,12 @@ _HERE = Path(__file__).resolve().parent
 if str(_HERE) not in sys.path:
     sys.path.insert(0, str(_HERE))
 
-from md_to_docx import convert_md_to_docx
 from stdio_utf8 import ensure_utf8_stdio
+from template_to_docx import fill
 
 DEFAULT_STEMS = ("权利要求书", "说明书", "说明书摘要", "说明书附图")
+DEFAULT_PROFILE = "caict-20261218-kaiti"
+TEMPLATE_ROOT = _HERE.parent / "templates"
 
 _DELIM_HITS_TOTAL = 0
 
@@ -52,14 +54,16 @@ def _warn_bare_paren_latex(md_path: Path, text: str) -> int:
     return len(hits)
 
 
-def emit_one(md_path: Path, prefer_omml: bool = True) -> Path:
+def emit_one(md_path: Path, prefer_omml: bool = True, *, template_profile: str = DEFAULT_PROFILE) -> Path:
     out = md_path.with_suffix(".docx")
     text = md_path.read_text(encoding="utf-8")
     n = _warn_bare_paren_latex(md_path, text)
     if n:
         raise LatexDelimError(md_path, n)
-    doc = convert_md_to_docx(text, base_dir=md_path.parent, prefer_omml=prefer_omml)
-    doc.save(str(out))
+    template = TEMPLATE_ROOT / template_profile / out.name
+    if not template.is_file():
+        raise FileNotFoundError(f"missing application template: {template}")
+    fill(template, md_path, out, md_path.stem)
     return out
 
 
@@ -69,6 +73,7 @@ def main(argv: list[str] | None = None) -> int:
     ensure_utf8_stdio()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dir", required=True, type=Path)
+    parser.add_argument("--template-profile", default=DEFAULT_PROFILE, choices=("caict-20261218-kaiti", "caict-20261218-songti"))
     args = parser.parse_args(argv)
     root = args.dir.expanduser().resolve()
     if not root.is_dir():
@@ -81,7 +86,7 @@ def main(argv: list[str] | None = None) -> int:
         if not md.is_file():
             continue
         try:
-            dest = emit_one(md, prefer_omml=True)
+            dest = emit_one(md, prefer_omml=True, template_profile=args.template_profile)
             print(f"DOCX: ok=1 path={dest}")
             ok += 1
         except LatexDelimError as exc:

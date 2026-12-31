@@ -8,7 +8,7 @@ user-invocable: false
 
 ## 用途
 
-把已有交底写成权利要求书、说明书、摘要与说明书附图（四件套：Markdown + Word + 黑白图）。内容歧义不阻塞主文件，缺口写入问题清单。
+把已有交底写成权利要求书、说明书、摘要与说明书附图（四件套：Markdown + Word + 黑白图）。Word 必须从本包集成的四份 DOCX 模板复制后填写；不得以空白 Word 或 Markdown 默认样式直接生成。内容歧义不阻塞主文件，缺口写入问题清单。
 
 ## 何时用
 
@@ -25,8 +25,9 @@ user-invocable: false
 1. **`Read`** `prompts/guardrails.md` → `intake.md`。发明分案按 `divisional.md` 决定本轮交付。只交规划或核对稿时：写完 `分案核对稿.md` 后跑 `emit_divisional_html.py --dir <产出目录>`，见到 `DIVISIONAL_HTML` 再结束。Agent 不读、不回写 HTML。只写交底时转发明交底流程。
 2. 已有申请产出上改稿（未要求整案重写）：**`Read`** `iteration_context.md`；若为发明分案，按 `divisional.md` 核对本轮改动，支持不足时仅交核对稿并出 HTML。材料支持改动时按 `iteration.md` 另存新稿（有蒸馏参考同样先按 `distill_ref.md` 读取），到此结束
 3. 跑 `tools/material_gate.py --case-dir <交底目录>`；退出码 2 则停。若选中 DOCX，先用本包 `tools/extract_disclosure_docx.py --input <交底DOCX> --output-dir <申请产出目录>/交底导入` 提取 UTF-8 过程稿；交底中的 Word 原生线框图会提取为可读的节点结构，旧版嵌入图片会另存，再读取过程稿。有蒸馏参考则接着 **`Read`** `prompts/distill_ref.md`，跑 `tools/distill_ref.py` 并逐条适配
-4. `claim_strategy.md` → `claims_builder.md` → `figure_plan.md` → `figures.md` → `specification_builder.md` → `numeral_register.md` → `consistency.md`
-5. 本包 `tools/emit_application_docx.py` 出 Word；**`Read`** `issues.md`，写 `问题清单.md`（不入正式文件），并在**同一条交付回复**末块 **`## 交付后请确认`** 给出路径、摘要条目、请用户先看清单
+4. **`Read`** `references/application_depth_guide.md`，建立技术事实台账和权项支撑矩阵；不得只把交底的六步流程压缩重排。`claim_strategy.md` → `claims_builder.md` → `figure_plan.md` → `figures.md` → `specification_builder.md` → `numeral_register.md` → `consistency.md`。
+5. 跑 `tools/audit_application_depth.py --dir <产出目录>`。低于披露深度门槛则继续从交底、代码、设计及可复核的技术事实展开；合理短案须有具体的 `application_depth_exception.md`。再按 `templates/README.md` 选择一套模板，调用 `tools/emit_application_docx.py --dir <产出目录>`：脚本逐件先复制模板，再写标题、正文、表和图。随后跑 `tools/audit_application_format.py --dir <产出目录>`，核验所选模板版式、Word 可打开及图像嵌入。
+6. **`Read`** `issues.md`，写 `问题清单.md`（不入正式文件），并在**同一条交付回复**末块 **`## 交付后请确认`** 给出路径、摘要条目、请用户先看清单。
 
 整仓路径：`python skills/patent-application/tools/…`。
 
@@ -36,12 +37,14 @@ python skills/patent-application/tools/emit_divisional_html.py --dir outputs/pat
 
 ## 护栏
 
-- 细则 `prompts/guardrails.md`。Word 与附图脚本只用本包 `tools/`。
+- 细则 `prompts/guardrails.md`。Word 与附图脚本只用本包 `tools/`。默认模板为 `caict-20261218-kaiti`；两份参考递交稿的字体不同，整案只使用一个模板配置。若用户明确要求另一份参考稿格式，传 `--template-profile caict-20261218-songti`。
 - 蒸馏档与交底或本包规定冲突时，以交底和本包为准，跳过该条并在交付里说明。
 - Agent 不读、不回写分案核对 HTML；写作包只读 Markdown。四件套与问题清单不另出 HTML。
 
 ## 产出物
 
 `outputs/patent-application/{案件标识}_{时间戳}/`：发明申请四件套（Markdown + Word + 黑白图）+ 旁路 `问题清单.md`。对话末块标题 **交付后请确认**。
+
+说明书内容量和可实施细节应达到 `references/application_depth_guide.md` 的交付门槛；`audit_claims.py` 和 `check_support.py` 的结构通过不能替代该门槛。
 
 发明分案按 `prompts/divisional.md` 先交规划或核对结果，再按用户要求及材料情况进入四件套。写了 `分案核对稿.md` 时另有 **`分案核对-*.html`**（给人看；单文件）。Agent 不读 HTML。

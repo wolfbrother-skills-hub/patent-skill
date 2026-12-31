@@ -2,8 +2,8 @@
 """
 将 Markdown 转为 Word（.docx）。
 
-本文件是交底包 ``skills/patent-disclosure/tools/md_to_docx.py`` 的**包内副本**。
-出权利要求书 / 说明书 Word 只用本路径。
+本文件是交底包 ``skills/patent-disclosure/tools/md_to_docx.py`` 的历史包内副本。
+正式申请文件四件套统一使用 ``emit_application_docx.py`` 的 DOCX 模板填充流程；本脚本不用于交付成稿。
 
 用法：
   python skills/patent-application/tools/md_to_docx.py -i 说明书.md -o 说明书.docx

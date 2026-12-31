@@ -1,6 +1,8 @@
 # 专利申请文件
 
 把已有交底改写成申请文件；须**点名**并给出**交底产出目录**。
+
+四项 DOCX 采用已集成的 CAICT 递交版模板：每次先复制对应 DOCX，再填入本案内容。默认使用楷体配置；另一份原稿的宋体配置可显式选择。说明书、权要、附图的展开深度见 [申请文件深度指引](references/application_depth_guide.md)，格式见 [模板说明](templates/README.md)。
 <!-- 使用 HTML 表格：避免 GitHub 管道表把左列挤窄 -->
 <table>
 <colgroup>
