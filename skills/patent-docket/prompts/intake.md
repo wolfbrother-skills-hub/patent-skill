@@ -15,8 +15,8 @@
 
 | 条件 | `start_mode` |
 |------|----------------|
-| 无交底书时间戳 md、无申请四件套、要从头写 | `from_zero` |
-| 有交底产出目录（含时间戳 md），无 `outputs/patent-application/` 下本案件四件套 | `from_disclosure` |
+| 无 `技术交底书-{案件名}.docx` 或旧案交底书、无申请四件套、要从头写 | `from_zero` |
+| 有交底产出目录（含模板 DOCX 或旧案交底文件），无 `outputs/patent-application/` 下本案件四件套 | `from_disclosure` |
 | 有申请产出目录且存在 `问题清单.md` | `from_application` |
 | 交底和申请都有、用户说会稿/按清单闭环 | `from_application`（以最新申请目录为准） |
 

@@ -17,7 +17,7 @@ user-invocable: false
 
 ## 输入
 
-发明人材料、项目目录、可选 `.tex`；联系人在 `prompts/intake.md` 收敛，不全可推断并注明假设。交底查新默认使用 `--type all` 覆盖相关现有技术；线稿、CAD、公式、Word 出图、PDF 转 md 用本包 `tools/`。
+发明人材料、项目目录、可选 `.tex`；联系人在 `prompts/intake.md` 收敛，不全可推断并注明假设。交底查新默认使用 `--type all` 覆盖相关现有技术；模板填表、线稿、CAD、公式核查和 PDF 读取使用本包 `tools/`。
 
 可选：用户点名的蒸馏档，按 `prompts/distill_ref.md` 读取第五、六章的切法，不提供事实。
 
@@ -49,4 +49,4 @@ user-invocable: false
 
 ## 产出物
 
-交底书 Markdown + Word，查新与区别定位稿，可选 schema / 线稿 / 公式图。对话末块标题 **交付后请确认**。
+按内置 `assets/技术交底书模板.docx` 填写的 `技术交底书-{案件名}.docx`，查新与区别定位过程稿，可选附图源文件。正式交底书只用 `tools/fill_disclosure_template.py` 复制模板并填写原有表格；保留模板全部属性栏、格式和表格结构，不用 Markdown 转 Word 生成。修订时旧版备份到案件目录 `versions/`。对话末块标题 **交付后请确认**。

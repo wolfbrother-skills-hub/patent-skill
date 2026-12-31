@@ -128,6 +128,8 @@ def _listed_pubs(text: str, name: str) -> dict[str, str]:
 
 
 def _patent_type_of(text: str, name: str) -> tuple[str, str]:
+    if name.startswith("技术交底书-") and name.lower().endswith(".docx"):
+        return "invention", "发明交底模板"
     letter = _kind_letter(text, name)
     from_letter = _KIND.get(letter, "")
     from_words = ""
@@ -150,6 +152,8 @@ def _scores(text: str, name: str = "") -> dict[str, int]:
     disclosure = 0
     application = 0
     publication = 0
+    if name.startswith("技术交底书-") and name.lower().endswith(".docx"):
+        disclosure += 6
     if re.search(r"技术交底书", text):
         disclosure += 3
     elif re.search(r"交底书", text):
@@ -458,6 +462,8 @@ def _is_real_file(path: str) -> bool:
     """
     import os
 
+    if path.endswith(("/", "\\")) or re.search(r"[/\\]\.\Z", path):
+        return False
     return os.path.isfile(path)
 
 

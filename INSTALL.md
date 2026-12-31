@@ -63,7 +63,7 @@ Cursor 也会扫描 **`~/.claude/skills/`**、项目内 **`.claude/skills/`** �
 
 ## 默认交底需要什么（发明主路径）
 
-技能默认按**发明交底**走：定稿要 `.md` + `.docx`，3.2 / 3.4 框图要出 PNG，Step 5 优先国知局检索。这条路径**需要**：
+技能默认按**发明交底**走：复制内置 DOCX 模板、在原表格中填写，并交付 `技术交底书-{案件名}.docx`。所需附图先备好 PNG；查新按交底包检索流程进行。这条路径**需要**：
 
 1. **Python 3.9+**（及 pip）
 2. 在技能根目录安装依赖（含 `python-docx`、`playwright` 等）：
@@ -86,14 +86,7 @@ python skills/patent-disclosure/tools/browser.py --probe
 
 若宿主另装有 `playwright-persistent-chrome` skill，可在需要可见网页核验、用户协助登录等交互时调用它。该 skill 使用 Node.js Playwright，不能替代本仓脚本与单测所需的 Python `playwright` 包；不必为它额外修改本仓依赖。
 
-无可用浏览器时，发明仍可先交 **Markdown**（mermaid 围栏保留）；Word 里框图可能先是代码块，补齐浏览器后重跑 `skills/patent-disclosure/tools/mermaid_render.py` 即可。
-
-公式进 Word 走 **OMML**（`latex2mathml`，已在 `requirements.txt`）。**不要**为默认交底安装 matplotlib。仅当定稿 stderr 出现 `omml_text_fallback`、且用户回复「是」之后，才：
-
-```bash
-pip install matplotlib
-python skills/patent-disclosure/tools/md_to_docx.py -i 定稿.md -o 定稿.docx --base-dir 定稿目录 --math-render
-```
+无可用浏览器时，可用其他方式准备 PNG 附图。交底书仍按模板填表生成；旧 `mermaid_render.py` 和 `md_to_docx.py` 不用于正式交底书。字段示例在 `skills/patent-disclosure/assets/disclosure_fields.example.json`，执行方式见 `skills/patent-disclosure/prompts/invention/disclosure_builder.md`。
 
 扫描目录里有 **PDF** 时再装：
 
@@ -101,13 +94,13 @@ python skills/patent-disclosure/tools/md_to_docx.py -i 定稿.md -o 定稿.docx 
 pip install -r skills/patent-disclosure/tools/requirements-pdf.txt
 ```
 
-仅在编辑器里**手写** Markdown、完全不跑仓库脚本时，才不必装 Python。
+正式交底书填表脚本需要 Python 和 `python-docx`。
 
 细则见 **`skills/patent-disclosure/tools/README.md`**。
 
 ## 可选：STEP 多视角解析（默认关闭）
 
-扫描发现 **`.step` / `.stp`** 时，Agent **成文不中断**；交底 md+docx **落盘后再反问**是否开启。确认前**不安装** CadQuery。仅有 SolidWorks 等原生 CAD、无 STEP 时，在交付回复末尾提示导出中性格式。
+扫描发现 **`.step` / `.stp`** 时，Agent **成文不中断**；交底 DOCX **落盘后再反问**是否开启。确认前**不安装** CadQuery。仅有 SolidWorks 等原生 CAD、无 STEP 时，在交付回复末尾提示导出中性格式。
 
 先探测 `skills/patent-disclosure/tools/cad-env`（已就绪则**跳过安装**）：
 

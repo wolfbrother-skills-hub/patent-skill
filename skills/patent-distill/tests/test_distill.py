@@ -10,6 +10,7 @@ import unittest
 from pathlib import Path
 
 import yaml
+from docx import Document
 
 PKG = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PKG / "tools"))
@@ -190,6 +191,17 @@ class DirTests(unittest.TestCase):
 
 
 class ClassifyTests(unittest.TestCase):
+    def test_new_template_disclosure_is_invention_not_application(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "技术交底书-一种示例方法.docx"
+            doc = Document()
+            doc.add_paragraph("技 术 交 底 书")
+            doc.add_paragraph("一种示例方法：技术领域、实施方式、着重保护的技术创新点")
+            doc.save(path)
+            result = classify_file(path)
+            self.assertEqual(result["role"], "disclosure")
+            self.assertEqual(result["patent_type"], "invention")
+
     def test_disclosure_and_application_default_both(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -539,6 +551,7 @@ class ClassifyTests(unittest.TestCase):
             self.assertIn(f"DISTILL_ROLE: {note} disclosure", out.getvalue())
             self.assertNotIn("原判 disclosure", out.getvalue())
 
+    @unittest.skipIf(os.name == "nt", "Windows symlink creation requires a separate privilege")
     def test_alias_answer_hitting_the_same_file_twice_is_rejected(self) -> None:
         # 用别名作答、同时命中同一文件的两个条目、又要改判：说不清落到哪一个，报错
         with tempfile.TemporaryDirectory() as tmp:
@@ -716,6 +729,7 @@ class ClassifyTests(unittest.TestCase):
             finally:
                 os.chdir(previous)
 
+    @unittest.skipIf(os.name == "nt", "Windows symlink creation requires a separate privilege")
     def test_role_answer_pointing_to_a_symlink_loop_is_rejected(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -775,6 +789,7 @@ class ClassifyTests(unittest.TestCase):
             self.assertNotIn("DISTILL_ASK", buf.getvalue())
             self.assertFalse((root / "out").exists())
 
+    @unittest.skipIf(os.name == "nt", "Windows symlink creation requires a separate privilege")
     def test_duplicate_input_with_a_confirming_role_answer_is_not_rejected(self) -> None:
         # 同一文件传两次、回答只是确认原判：产物与不带回答时相同；要改判才拒绝
         import shutil
@@ -1049,6 +1064,7 @@ class ClassifyTests(unittest.TestCase):
             self.assertNotIn("DISTILL_ASK", err)
             self.assertFalse((root / "out").exists())
 
+    @unittest.skipIf(os.name == "nt", "Windows symlink creation requires a separate privilege")
     def test_role_answer_must_name_an_existing_path(self) -> None:
         # --role 的路径必须真实存在：借不存在的目录、普通文件、悬空链接写 ..，不能算批内文件
         with tempfile.TemporaryDirectory() as tmp:
@@ -1218,6 +1234,7 @@ class ClassifyTests(unittest.TestCase):
         self.assertEqual(shown_path("专利\u3000稿.md"), "专利\u3000稿.md")
         self.assertEqual(shown_path("a\u00a0b.md"), "a\u00a0b.md")
 
+    @unittest.skipIf(os.name == "nt", "Windows cannot represent undecodable byte filenames")
     def test_unprintable_characters_in_a_file_name_cannot_forge_an_extra_ask(self) -> None:
         # 文件名里的换行、Unicode 行分隔符、不是 UTF-8 的字节：追问会被拆成两条记录或显示走样，所以角色不问，报错
         forged_names = [
@@ -1260,6 +1277,7 @@ class ClassifyTests(unittest.TestCase):
             code, err = _run_cli(root, [neutral], "--role", f"{neutral}=application", "--patent-type", "invention")
             self.assertEqual(code, 0)
 
+    @unittest.skipIf(os.name == "nt", "Windows symlink creation requires a separate privilege")
     def test_alias_confirmation_does_not_claim_a_position(self) -> None:
         # 用别名同时确认同一文件的两个位置，不占位置：之后按原样写法改其中任何一个都可以
         import shutil

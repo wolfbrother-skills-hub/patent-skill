@@ -16,7 +16,7 @@ user-invocable: false
 
 ## 输入
 
-左列须有公开号 / PDF / 权要 / `claim_features.json` / 交底 5.1。材料在对话里收集（`prompts/intake.md` 先 `--alloc`）；三件套不齐只提问。不够就提问，收齐并 `INTAKE_OK:1` 后才分析、才写 `intake.json`。
+左列须有公开号 / PDF / 权要 / `claim_features.json` / 交底书“着重保护的技术创新点”栏（旧案可用 5.1）。材料在对话里收集（`prompts/intake.md` 先 `--alloc`）；三件套不齐只提问。不够就提问，收齐并 `INTAKE_OK:1` 后才分析、才写 `intake.json`。
 
 ## 步骤
 

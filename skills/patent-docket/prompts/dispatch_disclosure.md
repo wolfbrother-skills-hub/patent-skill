@@ -19,7 +19,7 @@
 
 不另写交底正文。交底包交付后：
 
-1. 记录新时间戳 md/docx 到 `paths.disclosure_dir`、`paths.disclosure_md`
+1. 记录模板 DOCX 到 `paths.disclosure_dir`、兼容字段 `paths.disclosure_md`
 2. `phase`: 初稿为 `wait_disclosure` → 随即 `bootstrap_application`；纠正为 `wait_disclosure_fix` → 必须 `dispatch_application`
 3. 校验 + emit tracker
 4. **`Read` `prompts/dispatch_application.md`**（纠正后不可 round_close）

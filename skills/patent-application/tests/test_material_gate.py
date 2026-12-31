@@ -6,12 +6,14 @@ import tempfile
 import unittest
 import zipfile
 from pathlib import Path
+from docx import Document
 
 PKG = Path(__file__).resolve().parents[1]
 if str(PKG / "tools") not in sys.path:
     sys.path.insert(0, str(PKG / "tools"))
 
 from material_gate import check_case
+from material_gate import find_disclosure
 
 
 def _write(path: Path, text: str) -> Path:
@@ -21,6 +23,31 @@ def _write(path: Path, text: str) -> Path:
 
 
 class MaterialGateTests(unittest.TestCase):
+    def test_template_docx_is_preferred_to_legacy_draft(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            case = Path(td)
+            _write(case / "旧案_20260101120000.md", "# 技术交底书\n**专利类型**：发明\n")
+            template_docx = case / "技术交底书-一种示例方法.docx"
+            doc = Document()
+            doc.add_paragraph("技术交底书-一种示例方法")
+            doc.save(template_docx)
+            self.assertEqual(find_disclosure(case, None), template_docx)
+            result = check_case(case)
+            self.assertTrue(result["ok"])
+            self.assertEqual(result["files"]["disclosure"], str(template_docx))
+
+    def test_corrupt_or_unfilled_docx_is_not_accepted(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            case = Path(td)
+            path = case / "技术交底书-一种示例方法.docx"
+            path.write_bytes(b"not a docx")
+            self.assertIn("disclosure", check_case(case)["missing"])
+            self.assertIn("disclosure", check_case(case, disclosure=path)["missing"])
+            doc = Document()
+            doc.add_paragraph("技术交底书-【一种……方法／系统】")
+            doc.save(path)
+            self.assertIn("disclosure", check_case(case)["missing"])
+
     def test_empty_dir_missing_disclosure(self) -> None:
         with tempfile.TemporaryDirectory() as td:
             result = check_case(Path(td))

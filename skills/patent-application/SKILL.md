@@ -16,7 +16,7 @@ user-invocable: false
 
 ## 输入
 
-四件套使用同案发明交底产出：交底书（时间戳 `.md`，有则兼用 `.docx`）及正文中的框图、流程图等。发明人/申请人未填只记清单，不终止、不挡案卷轮次。发明分案的补充材料见 `prompts/divisional.md`。
+四件套使用同案交底目录中的 `技术交底书-{案件名}.docx` 及其附图；旧案的时间戳 `.md` / `.docx` 仍可读。发明人/申请人未填只记清单，不终止、不挡案卷轮次。发明分案的补充材料见 `prompts/divisional.md`。
 
 可选：用户点名的蒸馏档（文风与权要切法），按 `prompts/distill_ref.md` 读取，只辅助写法，不提供事实。
 
@@ -24,7 +24,7 @@ user-invocable: false
 
 1. **`Read`** `prompts/guardrails.md` → `intake.md`。发明分案按 `divisional.md` 决定本轮交付。只交规划或核对稿时：写完 `分案核对稿.md` 后跑 `emit_divisional_html.py --dir <产出目录>`，见到 `DIVISIONAL_HTML` 再结束。Agent 不读、不回写 HTML。只写交底时转发明交底流程。
 2. 已有申请产出上改稿（未要求整案重写）：**`Read`** `iteration_context.md`；若为发明分案，按 `divisional.md` 核对本轮改动，支持不足时仅交核对稿并出 HTML。材料支持改动时按 `iteration.md` 另存新稿（有蒸馏参考同样先按 `distill_ref.md` 读取），到此结束
-3. 跑 `tools/material_gate.py --case-dir <交底目录>`；退出码 2 则停。有蒸馏参考则接着 **`Read`** `prompts/distill_ref.md`，跑 `tools/distill_ref.py` 并逐条适配
+3. 跑 `tools/material_gate.py --case-dir <交底目录>`；退出码 2 则停。若选中 DOCX，先用本包 `tools/extract_disclosure_docx.py --input <交底DOCX> --output-dir <申请产出目录>/交底导入` 提取 UTF-8 过程稿和嵌入附图，再读取过程稿。有蒸馏参考则接着 **`Read`** `prompts/distill_ref.md`，跑 `tools/distill_ref.py` 并逐条适配
 4. `claim_strategy.md` → `claims_builder.md` → `figure_plan.md` → `figures.md` → `specification_builder.md` → `numeral_register.md` → `consistency.md`
 5. 本包 `tools/emit_application_docx.py` 出 Word；**`Read`** `issues.md`，写 `问题清单.md`（不入正式文件），并在**同一条交付回复**末块 **`## 交付后请确认`** 给出路径、摘要条目、请用户先看清单
 

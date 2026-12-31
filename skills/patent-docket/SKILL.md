@@ -16,7 +16,7 @@ user-invocable: false
 
 ## 输入
 
-发明人/工程师材料；已有则读磁盘上的交底 md、申请 md、问题清单。状态以 `outputs/docket/{case_id}/docket.yaml` 为准。缺技术事实就问人，不编、不以聊天记忆当事实。
+发明人/工程师材料；已有则读磁盘上的交底 DOCX（旧案也可为 Markdown）、申请稿和问题清单。状态以 `outputs/docket/{case_id}/docket.yaml` 为准。缺技术事实就问人，不编、不以聊天记忆当事实。
 
 ## 步骤
 

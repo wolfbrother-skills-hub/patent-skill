@@ -1,0 +1,23 @@
+{
+  "invention_name": "一种示例技术方法及系统",
+  "keywords_zh": "示例对象、状态校验、故障恢复",
+  "keywords_en": "example object, state validation, recovery",
+  "references_papers": "无",
+  "references_patents": "CNxxxxxxxxA《示例相关专利》，公开日期；说明与本案相关的技术特征。",
+  "references_open_source": "无",
+  "abstract": "说明应用场景、技术问题、处理步骤和技术效果。",
+  "technical_field": "计算机网络与信息安全技术领域。",
+  "background": "说明最接近方案、公开出处、具体流程与不足。",
+  "problem_and_effects": "说明拟解决的技术问题、关键技术手段及其对应效果。",
+  "embodiments": "说明主体、输入、状态、处理步骤、正常与异常实施例。",
+  "alternatives": "无",
+  "figures_text": "图1为系统流程图，标记1为输入模块，标记2为状态校验模块。",
+  "protection_points": "说明必要技术特征的组合和优选变形。",
+  "representative_image": "figures/图1.png",
+  "figure_images": [
+    {
+      "path": "figures/图1.png",
+      "caption": "图1 系统流程图"
+    }
+  ]
+}

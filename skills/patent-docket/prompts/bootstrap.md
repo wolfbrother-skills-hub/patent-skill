@@ -7,7 +7,7 @@
 1. 写 `paths.materials_dir`（用户项目或材料路径）。没有材料且用户只说「帮我写专利」→ `ask_human`（要领域、交底类型、任何草稿），不要编技术方案。
 2. 将 `phase` 改为 `bootstrap_disclosure`，`round: 1`。`validate_docket.py` + `emit_tracker.py`。
 3. **`Read` `prompts/dispatch_disclosure.md`**。初稿走交底全流程（对方 SKILL 的 Step 1–8），不是 merger。
-4. 交底时间戳 md + docx 落盘后：填 `paths.disclosure_dir` / `disclosure_md`，`phase: wait_disclosure` → `bootstrap_application`。
+4. 模板交底 DOCX 落盘后：填 `paths.disclosure_dir`，并把该 DOCX 路径记入兼容字段 `disclosure_md`，`phase: wait_disclosure` → `bootstrap_application`。
 5. **`Read` `prompts/dispatch_application.md`**。申请手必须带上交底目录。
 6. 申请目录与 `问题清单.md` 出现后：写入 `paths.application_dir` / `issues_md`，在 `rounds` 追加第 1 轮记录，`phase: triage`，**`Read` `prompts/triage.md`**。
 

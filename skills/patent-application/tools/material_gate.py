@@ -4,7 +4,7 @@
 用法：
   python tools/material_gate.py --case-dir outputs/{案件}
   python tools/material_gate.py --case-dir outputs/{案件} --type invention
-  python tools/material_gate.py --case-dir outputs/{案件} --disclosure 某案_20260101120000.md
+  python tools/material_gate.py --case-dir outputs/{案件} --disclosure 技术交底书-某案.docx
 """
 from __future__ import annotations
 
@@ -23,6 +23,7 @@ if str(_HERE) not in sys.path:
 from stdio_utf8 import ensure_utf8_stdio
 
 DISCLOSURE_TS = re.compile(r".+_\d{14}\.(md|docx)$", re.I)
+DISCLOSURE_TEMPLATE = re.compile(r"技术交底书-.+\.docx$", re.I)
 PATENT_TYPE_LINE = re.compile(r"\*{0,2}专利类型\*{0,2}\s*[：:]\s*([^\s*]+)")
 EXCLUDE_NAME = re.compile(
     r"readme|skill|修订对话|申请底稿|权利要求|说明书|移交|"
@@ -41,7 +42,15 @@ TYPE_ALIASES = {
 
 def _looks_like_disclosure(path: Path) -> bool:
     if path.suffix.lower() == ".docx":
-        return bool(DISCLOSURE_TS.match(path.name))
+        text = _read_docx_text(path)
+        if not text:
+            return False
+        if DISCLOSURE_TEMPLATE.match(path.name):
+            case_name = path.stem.removeprefix("技术交底书-")
+            return bool(case_name and "【" not in case_name and case_name in text
+                        and "【一种……方法／系统】" not in text)
+        return bool(DISCLOSURE_TS.match(path.name) or "技术交底书" in text
+                    or "交 底 书" in text)
     if path.suffix.lower() != ".md":
         return False
     try:
@@ -53,7 +62,7 @@ def _looks_like_disclosure(path: Path) -> bool:
 
 def find_disclosure(case: Path, explicit: Path | None) -> Path | None:
     if explicit is not None:
-        return explicit if explicit.is_file() else None
+        return explicit if explicit.is_file() and _looks_like_disclosure(explicit) else None
     if not case.is_dir():
         return None
     scored: list[tuple[int, float, Path]] = []
@@ -62,9 +71,9 @@ def find_disclosure(case: Path, explicit: Path | None) -> Path | None:
             continue
         if path.suffix.lower() not in {".md", ".docx"}:
             continue
-        ts = 2 if DISCLOSURE_TS.match(path.name) else 0
+        ts = 4 if DISCLOSURE_TEMPLATE.match(path.name) else (2 if DISCLOSURE_TS.match(path.name) else 0)
         looks = 1 if _looks_like_disclosure(path) else 0
-        if ts or looks:
+        if looks:
             scored.append((ts + looks, path.stat().st_mtime, path))
     if not scored:
         return None
@@ -72,23 +81,29 @@ def find_disclosure(case: Path, explicit: Path | None) -> Path | None:
     return scored[0][2]
 
 
+def _read_docx_text(path: Path) -> str | None:
+    try:
+        with zipfile.ZipFile(path) as archive:
+            root = ElementTree.fromstring(archive.read("word/document.xml"))
+    except (OSError, KeyError, zipfile.BadZipFile, ElementTree.ParseError):
+        return None
+    ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    return "\n".join(
+        "".join(node.text or "" for node in para.iter(ns + "t"))
+        for para in root.iter(ns + "p")
+    )
+
+
 def detect_type_from_disclosure(path: Path | None) -> str | None:
     if path is None:
         return None
-    try:
-        if path.suffix.lower() == ".md":
-            text = path.read_text(encoding="utf-8")
-        elif path.suffix.lower() == ".docx":
-            with zipfile.ZipFile(path) as archive:
-                root = ElementTree.fromstring(archive.read("word/document.xml"))
-            ns = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
-            text = "\n".join(
-                "".join(node.text or "" for node in para.iter(ns + "t"))
-                for para in root.iter(ns + "p")
-            )
-        else:
+    if path.suffix.lower() == ".md":
+        text = path.read_text(encoding="utf-8")
+    elif path.suffix.lower() == ".docx":
+        text = _read_docx_text(path)
+        if text is None:
             return None
-    except (OSError, KeyError, zipfile.BadZipFile, ElementTree.ParseError):
+    else:
         return None
     match = PATENT_TYPE_LINE.search(text)
     if not match:

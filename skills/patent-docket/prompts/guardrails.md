@@ -9,7 +9,7 @@
 ## 硬限制
 
 - 同一 `case_id` 最多 **3** 轮（`config.yaml` / `references/max_rounds.md`）。
-- 不以聊天记忆当技术事实；核对前 `Read` 磁盘上的交底 md、申请 md、问题清单。
+- 不以聊天记忆当技术事实；核对前读取磁盘上的交底 DOCX（旧案可为 Markdown）、申请稿和问题清单。DOCX 由申请包工具提取内容后再核对。
 - 派工时让**被派工的那一包**自己跑它的 `tools/`。本包只改 `outputs/docket/`。
 - **禁止**为销问题清单条目而编造结构、参数、步骤、查新命中。
 - 存在 `blocking: true` 且 `status: open` 的 `ask_human` 时，不得 `dispatch_*`，不得加轮次。发明人/申请人/文头联系人默认非阻塞。

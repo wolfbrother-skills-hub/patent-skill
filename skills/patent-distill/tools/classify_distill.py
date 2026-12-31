@@ -114,11 +114,12 @@ def main(argv: list[str] | None = None) -> int:
         print(f"DISTILL_ERROR: {exc}", file=sys.stderr)
         return 2
     planned = plan_batch(files, batch_id=batch_id, ownership=args.ownership)
-    for item in files:
+    for item, raw in zip(files, spellings):
         type_note = str(item.get("type_reason") or "")
         suffix = f"；专利类型：{type_note}" if type_note.startswith("人工指定") else ""
         # 人工路径的提示一行一条记录：文件名里的控制字符换成转义序列；不带回答时保持原样
-        shown = shown_path(item["path"]) if (roles or args.patent_type) else item["path"]
+        display_path = raw if Path(raw).is_absolute() else Path(raw).as_posix()
+        shown = shown_path(display_path) if (roles or args.patent_type) else item["path"]
         print(
             f"DISTILL_ROLE: {shown} {item['role'] or '-'} "
             f"{item['patent_type'] or '-'} {item['reason']}{suffix}"

@@ -24,7 +24,7 @@
    - 成文前即使有 **`.step`/`.stp`** 也不投影、不装依赖；用已有图片/文档填表。仅当用户已在**交底落盘后**确认开启（或成文前主动要求）：按 `project_scan.md`「CAD / STEP」运行 **`run_step_to_views.py --enable-step-parse`**，以产出的 `views/*` + `*.seed.yaml` 为材料起点。  
    - 仅有原生 CAD、无 STEP：勿假装已解析；**`## 交付后请确认` 第 1 条**提示导出 STEP（见 `cad_scan.py`）。  
 2. **跨图联读**：总装 / 爆炸 / 局部须对照同一套件号；先建立「图角色」再填 parts（禁止每张图各起一套命名）  
-   - **件号粒度**：`parts` 只列为交底第三章要指认的部件。可分离总成（端盖、定子、转子、轴）可以分开写。**不要**为了画图把加强筋、单颗螺栓、齿形、倒角、剖面符号、剖切指示拆成独立 `parts.id`；这些写进该件的 `shape` 即可。剖视关系写进 `figure_plan.relates_to`，不要把剖切线/箭头当成零件去画。  
+   - **件号粒度**：`parts` 只列为交底“所有的实施方式”栏要指认的部件。可分离总成（端盖、定子、转子、轴）可以分开写。**不要**为了画图把加强筋、单颗螺栓、齿形、倒角、剖面符号、剖切指示拆成独立 `parts.id`；这些写进该件的 `shape` 即可。剖视关系写进 `figure_plan.relates_to`，不要把剖切线/箭头当成零件去画。
 3. 先填 StructureSchema，再写交底；禁止看图直接长文  
 4. **`Write`** `structure_schema.yaml`（或 json）**与** `figure_plan.yaml`  
    - 若有 `figure_plan.seed.yaml` / `structure_schema.seed.yaml`：可复制审改为定稿；**CAD 种子条保持 `kind: cad`、不入文**，须识图重评 `relevance` / `quality`。  
@@ -36,7 +36,7 @@
    - `theme_summary` 写当前结构主题；`patent_type: invention`；`mode: disclosure`
 5. **结构线稿（有结构附图时）**：**`Read`** `prompts/image_gen.md`，再 **`Read`** `prompts/structure_lineart_assist.md`（轮廓后必 **`Read`** `structure_lineart_compose.md`）。先 `image_gen.py` 看 `mode`：已有合格线稿则入文、不再生成整张；否则按 `image_gen.md` 出图（用户已指定外部生图则按 `image_gen_ext.md`）。按 `parts` 写出子 SVG 再拼总图，再 overlay 件号；叠标后须读图按名称核对引出线（改锚点 YAML 重叠标，最多 2 轮）。禁止自创件号。纯方法发明或无需结构图的发明不启用此流程。
 6. `uncertain` 不得写成确定保护点；跨图对不上的写入 `uncertain`
-7. **禁止生成未披露部件**：`parts` 只收源图 / 原文能指认的件。看不清、材料没有的进 `uncertain`，**不要**写入第五章欲保护点，也不要编进权要式句子。成文前跑门禁：
+7. **禁止生成未披露部件**：`parts` 只收源图 / 原文能指认的件。看不清、材料没有的进 `uncertain`，**不要**写入模板保护点栏，也不要编进权要式句子。成文前跑门禁：
 
 ```bash
 python skills/patent-disclosure/tools/check_source_parts.py --case-dir outputs/{案件标识} --write

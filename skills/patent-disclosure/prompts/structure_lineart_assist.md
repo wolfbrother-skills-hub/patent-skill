@@ -110,7 +110,7 @@ python skills/patent-disclosure/tools/structure_callout_overlay.py \
 - 正文「如图 N」只引用合格线稿。  
 - **禁止**把 CAD 投影写成线稿或入文。  
 - **禁止**写成「已按国知局规范绘制的正式附图」。  
-- 第三章部件表件号须与图上序号、`structure_schema.parts` 一致。
+- 模板附图说明栏的部件件号须与图上序号、`structure_schema.parts` 一致。
 
 ## 自检（内部）
 
