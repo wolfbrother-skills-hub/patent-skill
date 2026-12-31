@@ -2,7 +2,7 @@
 
 ## 正式交底书
 
-使用 `../assets/技术交底书模板.docx`，以 UTF-8 JSON 准备各栏目内容，以 PNG 准备附图。字段见 `../assets/disclosure_fields.example.json` 和 `../prompts/invention/template_reference.md`。
+使用 `../assets/技术交底书模板.docx`，以 UTF-8 JSON 准备各栏目内容。默认通过 `native_figures` 生成 Word 原生黑白线框图；旧图片字段仅用于已有案件。字段见 `../assets/disclosure_fields.example.json` 和 `../prompts/invention/template_reference.md`。
 
 ```powershell
 python -X utf8 skills/patent-disclosure/tools/fill_disclosure_template.py `
@@ -10,7 +10,9 @@ python -X utf8 skills/patent-disclosure/tools/fill_disclosure_template.py `
   --data "<案件目录>\交底书填写内容.json"
 ```
 
-脚本在案件目录复制模板，仅填写现有表格的指定单元格，核对表格结构、属性和固定栏目，输出 `技术交底书-{案件名}.docx`。若目标已存在，旧版先备份至 `versions/`。生成后仍须用 Word 打开检查图片、分页和文字。
+脚本在案件目录复制模板，仅填写现有表格的指定单元格，核对表格结构、属性和固定栏目，输出 `技术交底书-{案件名}.docx`。原生图在答案单元格内使用可编辑的嵌套表格，只有附图所在行增加防拆页属性；黑色边框与文字，无填充。若目标已存在，旧版先备份至 `versions/`。
+
+生成后用 `review_disclosure_layout.py --input <DOCX> --output-dir <检查目录>` 由 Word 导出 PDF 和逐页截图。打开每页 PNG，检查框宽、框间距、箭头、换行及分页，修改后重新截图。该工具在 Windows 上需安装 Word、pywin32 和 PyMuPDF；其他环境可手动打开 DOCX 导出 PDF 并截图检查。
 
 ## 辅助工具
 

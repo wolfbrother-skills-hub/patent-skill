@@ -54,6 +54,17 @@ def extract(source: Path, output_dir: Path) -> Path:
                 lines.append(" | ".join(values))
 
     lines.extend(("", "## 嵌入附图", ""))
+    if is_template:
+        native = [("摘要代表图", table) for table in doc.tables[0].cell(11, 3).tables]
+        native.extend((f"附图{index}", table)
+                      for index, table in enumerate(doc.tables[0].cell(21, 0).tables, start=1))
+        for title, table in native:
+            lines.extend((f"### {title}（Word 原生线框图）", ""))
+            for row in table.rows:
+                values = [cell.text.strip() for cell in row.cells]
+                if any(values):
+                    lines.append(" | ".join(values))
+            lines.append("")
     figures = output_dir / "附图"
     for number, shape in enumerate(doc.inline_shapes, start=1):
         blip = shape._inline.xpath(".//a:blip")

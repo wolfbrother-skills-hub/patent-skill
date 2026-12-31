@@ -13,11 +13,19 @@
   "alternatives": "无",
   "figures_text": "图1为系统流程图，标记1为输入模块，标记2为状态校验模块。",
   "protection_points": "说明必要技术特征的组合和优选变形。",
-  "representative_image": "figures/图1.png",
-  "figure_images": [
-    {
-      "path": "figures/图1.png",
-      "caption": "图1 系统流程图"
-    }
-  ]
+  "native_figures": {
+    "representative": ["读取输入", "核对状态", "输出结果"],
+    "diagrams": [
+      {
+        "caption": "图1 技术流程",
+        "layout": "snake",
+        "steps": ["读取输入", "生成约束快照", "执行处理", "复核状态", "提交结果", "按原操作恢复"]
+      },
+      {
+        "caption": "图2 异常与恢复边界",
+        "layout": "horizontal",
+        "steps": ["依赖状态发生变化", "停止使用旧判定", "重新核验或拒绝"]
+      }
+    ]
+  }
 }

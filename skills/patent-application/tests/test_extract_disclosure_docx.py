@@ -30,8 +30,9 @@ class ExtractDisclosureTests(unittest.TestCase):
             case = Path(directory)
             (case / "图1.png").write_bytes(PNG)
             data = json.loads((TEMPLATE.parent / "disclosure_fields.example.json").read_text(encoding="utf-8"))
+            del data["native_figures"]
             data["representative_image"] = "图1.png"
-            data["figure_images"][0]["path"] = "图1.png"
+            data["figure_images"] = [{"path": "图1.png", "caption": "图1 技术流程"}]
             payload = case / "fields.json"
             payload.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
             disclosure = fill(case, payload)
@@ -43,6 +44,19 @@ class ExtractDisclosureTests(unittest.TestCase):
             self.assertIn("## 着重保护的技术创新点", text)
             self.assertIn("![嵌入附图1]", text)
             self.assertEqual(len(list((output.parent / "附图").iterdir())), 2)
+
+    def test_native_word_diagrams_are_available_as_editable_text(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            case = Path(directory)
+            data = json.loads((TEMPLATE.parent / "disclosure_fields.example.json").read_text(encoding="utf-8"))
+            payload = case / "fields.json"
+            payload.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+            disclosure = fill(case, payload)
+            output = extract(disclosure, case / "application-working")
+            text = output.read_text(encoding="utf-8")
+            self.assertIn("摘要代表图（Word 原生线框图）", text)
+            self.assertIn("S1 读取输入", text)
+            self.assertIn("依赖状态发生变化", text)
 
 
 if __name__ == "__main__":

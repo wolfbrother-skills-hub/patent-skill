@@ -49,4 +49,4 @@ user-invocable: false
 
 ## 产出物
 
-按内置 `assets/技术交底书模板.docx` 填写的 `技术交底书-{案件名}.docx`，查新与区别定位过程稿，可选附图源文件。正式交底书只用 `tools/fill_disclosure_template.py` 复制模板并填写原有表格；保留模板全部属性栏、格式和表格结构，不用 Markdown 转 Word 生成。修订时旧版备份到案件目录 `versions/`。对话末块标题 **交付后请确认**。
+按内置 `assets/技术交底书模板.docx` 填写的 `技术交底书-{案件名}.docx`，查新与区别定位过程稿，可选附图源文件。正式交底书用 `tools/fill_disclosure_template.py` 复制模板并填写原有表格；默认在附图单元格绘制 Word 原生黑白线框图，不用 Markdown 转 Word 生成。生成后按 `prompts/disclosure_self_check.md` 导出逐页截图并目视检查图的比例和分页。修订时旧版备份到案件目录 `versions/`。对话末块标题 **交付后请确认**。

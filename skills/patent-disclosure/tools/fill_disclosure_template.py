@@ -18,9 +18,12 @@ from tempfile import TemporaryDirectory
 
 from docx import Document
 from docx.image.image import Image
+from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Inches
 from lxml import etree
+
+from native_word_figures import add_native_figures, validate_spec
 
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "assets" / "技术交底书模板.docx"
@@ -151,21 +154,28 @@ def fill(case_dir: Path, data_file: Path, template: Path = TEMPLATE) -> Path:
         raise ValueError("invention_name contains a Windows filename character")
     if "【" in name or "】" in name:
         raise ValueError("invention_name must contain the actual case name")
-    images = payload.get("figure_images")
-    representative = payload.get("representative_image")
-    if not isinstance(representative, str) or not representative.strip():
-        raise ValueError("representative_image is required for the final DOCX")
-    if not isinstance(images, list) or not images:
-        raise ValueError("figure_images requires at least one image")
-    for entry in images:
-        if (not isinstance(entry, dict) or not isinstance(entry.get("path"), str)
-                or not entry["path"].strip() or not isinstance(entry.get("caption"), str)
-                or not entry["caption"].strip()):
-            raise ValueError("Each figure_images entry needs path and caption")
-    for path in [representative, *(entry["path"] for entry in images)]:
-        if not image_path(path, data_file).is_file():
-            raise FileNotFoundError(image_path(path, data_file))
-        Image.from_file(str(image_path(path, data_file)))
+    native = payload.get("native_figures")
+    if native is not None:
+        validate_spec(native)
+        images = None
+        representative = None
+    else:
+        # Legacy image input remains readable; new disclosures use native_figures.
+        images = payload.get("figure_images")
+        representative = payload.get("representative_image")
+        if not isinstance(representative, str) or not representative.strip():
+            raise ValueError("native_figures or representative_image is required")
+        if not isinstance(images, list) or not images:
+            raise ValueError("figure_images requires at least one image")
+        for entry in images:
+            if (not isinstance(entry, dict) or not isinstance(entry.get("path"), str)
+                    or not entry["path"].strip() or not isinstance(entry.get("caption"), str)
+                    or not entry["caption"].strip()):
+                raise ValueError("Each figure_images entry needs path and caption")
+        for path in [representative, *(entry["path"] for entry in images)]:
+            if not image_path(path, data_file).is_file():
+                raise FileNotFoundError(image_path(path, data_file))
+            Image.from_file(str(image_path(path, data_file)))
     for key in CONTACT_FIELDS:
         if key in payload and not isinstance(payload[key], str):
             raise ValueError(f"{key} must be a string")
@@ -189,12 +199,20 @@ def fill(case_dir: Path, data_file: Path, template: Path = TEMPLATE) -> Path:
 
         picture_cell = cell_at(doc, IMAGE_CELLS[0])
         clear_cell_text(picture_cell)
-        add_picture(picture_cell, image_path(representative, data_file), max_width=3.4, max_height=3.2)
-        figure_cell = cell_at(doc, IMAGE_CELLS[1])
-        for entry in images:
-            add_figure(figure_cell, image_path(entry["path"], data_file), entry["caption"])
-        # The figure cell's first paragraph is the filled figure explanation;
-        # additional caption/image paragraphs retain the same paragraph style.
+        if native is not None:
+            add_native_figures(doc, native)
+            # Only the answer row's no-split pagination property differs from the template.
+            trpr = source.tables[0].rows[21]._tr.get_or_add_trPr()
+            if trpr.find(qn("w:cantSplit")) is None:
+                trpr.append(OxmlElement("w:cantSplit"))
+            expected_geometry = table_geometry(source)
+        else:
+            add_picture(picture_cell, image_path(representative, data_file), max_width=3.4, max_height=3.2)
+            figure_cell = cell_at(doc, IMAGE_CELLS[1])
+            for entry in images:
+                add_figure(figure_cell, image_path(entry["path"], data_file), entry["caption"])
+            # The figure cell's first paragraph is the filled figure explanation;
+            # additional caption/image paragraphs retain the same paragraph style.
 
         if table_geometry(doc) != expected_geometry:
             raise RuntimeError("Template table geometry or cell properties changed")
@@ -215,6 +233,11 @@ def fill(case_dir: Path, data_file: Path, template: Path = TEMPLATE) -> Path:
             raise RuntimeError("Saved DOCX changed table geometry")
         if checked.tables[0].cell(4, 3).text != name:
             raise RuntimeError("Saved DOCX case name mismatch")
+        if native is not None:
+            if checked.inline_shapes or len(checked.tables[0].cell(11, 3).tables) != 1:
+                raise RuntimeError("Native figures were not preserved")
+            if len(checked.tables[0].cell(21, 0).tables) != len(native["diagrams"]):
+                raise RuntimeError("Native diagram count mismatch")
         if target.exists():
             versions = case_dir / "versions"
             versions.mkdir(exist_ok=True)

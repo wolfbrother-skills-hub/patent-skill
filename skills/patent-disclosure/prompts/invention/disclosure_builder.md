@@ -11,9 +11,9 @@
 1. 读取发明人材料、设计和实现，区分已实施事实与拟实施方案。确定案件名称、技术对象、关键区别、实施例和待补事实。
 2. 按 `prior_art_search.md` 定位最接近公开，写 `查新与区别定位_*.md` 过程稿。选择 D1 时核对公开日与技术特征；不能把摘要未写到的内容断定为全文未公开。对保护点做必要特征删除测试。
 3. 按 [`template_reference.md`](template_reference.md) 的栏目对照准备 JSON。背景技术交代最接近现有方案、出处及不足；发明内容写清问题、具体手段和技术效果；实施方式写到本领域技术人员能够实施，覆盖正常路径、失败与重试、参数来源及替代方案。摘要和着重保护的创新点与正文相符。
-4. 准备代表性附图及流程附图的 PNG 文件，附图说明中按图号说明部件或步骤。绘图方式可按案件需要选用，图片插入仍由模板填表脚本完成。流程图源文件可另存，但不能把图示代码块写入交底书单元格。
+4. 默认准备 Word 原生线框图的步骤标签与图注：框线、箭头和文字为黑色，框内不填充，不铺背景色。代表图选最能解释方案的 2～5 个环节；正文按实际流程选折返、横排或竖排，不机械凑六步。文字以能在框内读清为准，长句写在实施方式中。附图说明按图号说明部件或步骤；绘图源文件可另存，但不能把图示代码块写入交底书单元格。仅当图形确实不能用线框表达或用户指定时，使用旧图片输入。
 5. 将模板复制到目标目录并按案件名命名，再用 `tools/fill_disclosure_template.py` 填写。脚本先在目标目录复制内置模板，核对表格结构后生成正式文件；目标文件已存在时先备份到 `versions/`，正式文件名保持不变。输入和输出示例见下文。
-6. 读取输出 DOCX，按 `disclosure_self_check.md` 核对所有栏目、图、保护点与技术方案的一致性。修订时仍以模板原件为版式基准重填正式文件，不能对生成件另起结构。
+6. 读取输出 DOCX，按 `disclosure_self_check.md` 核对所有栏目、图、保护点与技术方案的一致性。用 Word 打开并运行截图工具导出 PDF 和逐页截图；逐页目视检查图框宽度、框间距、箭头、换行、分页及是否裁切，改后再导出复核。修订时仍以模板原件为版式基准重填正式文件，不能对生成件另起结构。
 
 ```powershell
 python -X utf8 skills/patent-disclosure/tools/fill_disclosure_template.py `
@@ -21,7 +21,17 @@ python -X utf8 skills/patent-disclosure/tools/fill_disclosure_template.py `
   --data "D:\\patents\\某案件\\交底书填写内容.json"
 ```
 
-JSON 必须以 UTF-8 读写。字段示例见 `assets/disclosure_fields.example.json`；图片路径可用相对于 JSON 文件的路径。核心字段为 `invention_name`、中英文关键词、三类相关技术检索结果、`abstract`、`technical_field`、`background`、`problem_and_effects`、`embodiments`、`alternatives`、`figures_text`、`protection_points`、`representative_image` 与 `figure_images`。无对应文献或替代方案时填“无”，不得遗漏属性栏。脚本对缺失字段、非法文件名、图片缺失和表格结构变化报错。
+JSON 必须以 UTF-8 读写。字段示例见 `assets/disclosure_fields.example.json`。核心字段为 `invention_name`、中英文关键词、三类相关技术检索结果、`abstract`、`technical_field`、`background`、`problem_and_effects`、`embodiments`、`alternatives`、`figures_text`、`protection_points` 和默认的 `native_figures`。无对应文献或替代方案时填“无”，不得遗漏属性栏。旧图片输入的路径仍可相对于 JSON 文件；脚本对缺失字段、非法图形步骤和表格结构变化报错。
+
+截图检查命令（Windows 已安装 Word 和 PyMuPDF、pywin32 时）：
+
+```powershell
+python -X utf8 skills/patent-disclosure/tools/review_disclosure_layout.py `
+  --input "<案件目录>\技术交底书-案件名.docx" `
+  --output-dir "<案件目录>\版式检查"
+```
+
+打开输出的 `page-*.png`，检查摘要代表图和附图所在页；不能只检查 PDF 页数。Word 或截图依赖不可用时，在已授权的本机文字处理软件中打开 DOCX，导出 PDF 并逐页截图完成相同检查。
 
 ## 交底内容要求
 
@@ -29,7 +39,7 @@ JSON 必须以 UTF-8 读写。字段示例见 `assets/disclosure_fields.example.
 - **发明内容**：先说明技术问题，再说明处理主体、输入、状态记录、步骤、判定分支与输出；每项效果都要有可指认的技术手段支撑。涉及多服务时区分同一存储事务与异步收敛。
 - **所有实施方式**：至少覆盖主路径和一个有技术意义的异常路径，说明关键字段、取值规则、状态变化、并发或失败处理及可复现实验。公式和参数在原有单元格中解释，不另造章节。
 - **可替代方案**：说明可替代的技术手段、边界和优缺点；确无替代时填写“无”。
-- **附图**：图中对象、编号、正文称呼和附图说明一致。图的数量以解释发明所需为准，不强制固定为两张。
+- **附图**：图中对象、编号、正文称呼和附图说明一致。默认使用 Word 原生可编辑的黑白线框图，图的数量以解释发明所需为准。画好后必须看实际页面截图；框不能因固定宽度显得空旷，连接间距不应让关系难以辨认，箭头和长标签不得被裁掉。
 - **着重保护的创新点**：写必要技术特征及协同关系，区分优选变形；不得把普通签名、通用缓存或已公开组件的并列堆砌说成创新。
 
 用户没有提供足以确认的实现事实或效果数值时，不编造。需要补证的内容在交付说明中列明，交底书内的已实施与拟实施措辞保持准确。

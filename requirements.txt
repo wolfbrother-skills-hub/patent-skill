@@ -1,5 +1,7 @@
 # DOCX template filling and application disclosure extraction; also used by legacy converters.
 python-docx>=1.1.0
+# Optional for Word-based layout review screenshots on Windows:
+#   pip install pywin32 pymupdf
 # Word editable math (LaTeX -> MathML -> OMML); keep source text on failure
 latex2mathml>=3.77.0
 # formula_plan / paradigms.yaml
