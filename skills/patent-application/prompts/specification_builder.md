@@ -67,6 +67,8 @@ Markdown 里不要手写 `[0002]` 段号（客户端/排版会加）。结构按
 
 交底目录有 `formula_plan.yaml` 则 **`Read`** 后写入具体实施方式：先符号表，再只展开计划中的式，数值例与计划 `numeric_example` 或表 N 一致。权要只保留文字关系。计划没有的主式不要编。
 
+实施例中的字母记号还须按 `references/editable_word_math.md` 逐词核对。独立主体代号、序号、摘要、函数及谓词不因没有等号就视为普通文字；JSON、代码字段、协议名不得机械改成公式。Word 出稿后用 `audit_application_math.py --all-candidates` 复核源稿与原生公式，并逐行判断剩余英文记号。
+
 ## 摘要（`说明书摘要.md`）
 
 - 结构：技术领域一句 + 现有不足一句 + 手段（与独权同序的要点）+ 效果一句。不要背景展开、不要权利要求编号、不要宣传语（词库 `references/promo_terms.yaml`）。

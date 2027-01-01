@@ -20,6 +20,7 @@
 - [ ] `audit_application_format.py` 对所选模板配置返回 `APPLICATION_FORMAT: ok=1`；若手工修改 Word，须再次运行或逐项复核
 - [ ] `audit_application_pages.py` 返回 `APPLICATION_PAGES: ok=1`：摘要正文与真实嵌图各占 1 页、权要 4 页、说明书 25–35 页、说明书附图 3–5 页；改动后已重跑，未用空话或字体缩放凑页数
 - [ ] **行内公式分隔符**：`emit_application_docx.py` 若打印 **`DOCX: ok=0 reason=latex_delim`**（stderr 另有 **`LATEX_DELIM: hits=`** 与 `LATEX_DELIM_FILE:`），说明该文件把行内公式写成了普通括号（如 `(M_{\mathrm{total}})`）。**该文件 Word 未写出**。须改成 `\(…\)` 后重跑脚本，不得交付坏公式 Word；确无法改则记问题清单
+- [ ] **英文记号与可编辑公式**：按 `references/editable_word_math.md` 逐项区分变量和协议名、代码字段、JSON、接口名、资源路径；独立字母、混合下标、函数调用及撇号/增量也已审查。`audit_application_math.py --dir <申请文件目录> --all-candidates` 返回 `APPLICATION_MATH: ok=1`；所有 `REVIEW` 项已逐行判断，未以机械替换凑零。Word 中的 `m:oMath` 数量与源稿一致，抽查了显示效果，修复后重跑格式和页数检查
 - [ ] 交底里的多行对照/参数表已作为说明书「表N」保留，未收成段落
 - [ ] 发明分案若写了 `分案核对稿.md`：已跑 `emit_divisional_html.py` 且见到 `DIVISIONAL_HTML`；未打开或改 HTML
 - [ ] 问题清单已写（含对照、权要与附图机器结果）；同一条交付回复末块为 **`## 交付后请确认`** 且已给出清单路径并摘要条目；未宣称通过附图审查
